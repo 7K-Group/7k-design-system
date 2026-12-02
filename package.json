@@ -36,7 +36,8 @@
     "README.md",
     "CHANGELOG.md",
     "CONSUMER_GUIDE.md",
-    "LICENSE"
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "sideEffects": [
     "*.css"

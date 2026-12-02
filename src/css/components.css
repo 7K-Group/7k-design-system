@@ -338,12 +338,37 @@
   min-height: 80px;
   resize: vertical;
 }
+/* Preserve the published CSS-only select while React uses the canonical shell chevron. */
 .select-native {
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%2382828a'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
+  color: var(--text-secondary);
   padding-right: 36px;
+}
+.select-shell {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.select-shell[hidden] {
+  display: none;
+}
+.select-shell .select-native {
+  background-image: none;
+  padding-right: 44px;
+}
+.select-shell .select-chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+.select-shell:has(.select-native:disabled) .select-chevron {
+  opacity: 0.4;
 }
 .select-native option {
   background: var(--bg-raised);
@@ -464,7 +489,7 @@
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
-  color: var(--color-paper);
+  color: var(--text-primary);
   user-select: none;
 }
 .radio-circle {
@@ -473,24 +498,29 @@
   flex-shrink: 0;
   background: var(--color-ink);
   border: 2px solid var(--color-paper);
-  border-radius: 0;
+  border-radius: 50%;
   display: grid;
   place-items: center;
   transition: background 100ms;
 }
-.radio.selected .radio-circle {
+.radio.selected .radio-circle,
+.radio:has(input:checked) .radio-circle {
   background: var(--color-paper);
 }
-.radio.selected .radio-circle::after {
+.radio.selected .radio-circle::after,
+.radio:has(input:checked) .radio-circle::after {
   content: '';
   width: 6px;
   height: 6px;
   background: var(--color-ink);
+  border-radius: 50%;
 }
-.radio-accent.selected .radio-circle {
+.radio-accent.selected .radio-circle,
+.radio-accent:has(input:checked) .radio-circle {
   background: var(--brand-secondary);
 }
-.radio-accent.selected .radio-circle::after {
+.radio-accent.selected .radio-circle::after,
+.radio-accent:has(input:checked) .radio-circle::after {
   background: var(--color-ink);
 }
 .radio:has(input:focus-visible) .radio-circle {
@@ -1292,6 +1322,18 @@
   box-shadow: var(--shadow-xl);
   animation: slide-up-reveal var(--duration-base) var(--ease-out);
 }
+.modal-sm {
+  width: 360px;
+  max-width: calc(100vw - 32px);
+}
+.modal-md {
+  width: 424px;
+  max-width: calc(100vw - 32px);
+}
+.modal-lg {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+}
 .modal-header {
   display: flex;
   align-items: center;
@@ -1346,8 +1388,9 @@
   padding: var(--space-6);
   color: var(--text-primary);
   box-shadow: var(--shadow-xl);
-  min-width: 300px;
-  max-width: 480px;
+  width: 320px;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
   height: 100%;
   overflow-y: auto;
   animation: drawer-slide-in var(--duration-base) var(--ease-out);
@@ -1879,6 +1922,64 @@
 }
 
 /* ---- H. Layout ---- */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+}
+.page-header-breadcrumb {
+  color: var(--text-tertiary);
+}
+.page-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.page-header-title {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
+}
+.page-header-lede {
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+}
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  background: var(--bg-base);
+  border-bottom: 2px solid var(--border-subtle);
+  margin-bottom: var(--space-6);
+}
+.filter-bar .tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.filter-bar .tag {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-bar-search {
+  min-width: min(220px, 100%);
+  flex: 1 1 220px;
+  max-width: 360px;
+}
 .container {
   max-width: 1280px;
   margin: 0 auto;
@@ -2525,6 +2626,7 @@
 
 .modal-backdrop,
 .drawer-backdrop {
+  background: rgb(0 0 0 / 60%);
   backdrop-filter: blur(2px);
   animation: fade-in var(--duration-base) var(--ease-out);
 }

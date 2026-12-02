@@ -1,5 +1,6 @@
 import { Meta } from '@storybook/blocks';
 import icon from '../../build/icons/icon.svg';
+import { Icon } from '../react/components/Icon';
 
 <Meta title="Design System/Icons" />
 
@@ -52,3 +53,23 @@ import icon from '7k-design-system/build/icons/icon.svg';
 ```
 
 Add new SVG files to `build/icons/` and they will be copied to `dist/build/icons/` on build.
+
+## React Lucide icons
+
+The **React/Components/Icon → Canonical** story documents all 34 registered Lucide glyphs from Penpot revn 331. Geometry is vendored from `lucide-static@1.85.0`; see `THIRD_PARTY_NOTICES.md`. Every icon uses a 24×24 viewBox, `currentColor`, 2px strokes, and round caps/joins. No runtime Lucide dependency is required.
+
+<div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>
+  <Icon name="search" />
+  <Icon name="external-link" />
+  <Icon name="git-branch" />
+  <Icon name="loader-circle" />
+</div>
+
+```tsx
+import { Icon } from '7k-design-system/react';
+
+<Icon name="search" size={24} />;
+<Icon name="icon" />; // Legacy alias of clock; retained for compatibility.
+```
+
+`LoaderCircle` uses the existing `spin-steps` animation and respects reduced-motion settings. Brand SVG assets remain separate from the Lucide React set.

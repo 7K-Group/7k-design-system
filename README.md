@@ -58,6 +58,7 @@ Every design rule is grounded in the original brand brief (quoted inline in `DES
 ├── DESIGN.md                    # Canonical design system documentation
 ├── SKILL.md                     # Agent-facing usage guide with surface mapping
 ├── CONSUMER_GUIDE.md            # End-user integration guide
+├── THIRD_PARTY_NOTICES.md       # Vendored Lucide/Feather glyph licenses
 ├── README.md                    # This file
 ├── package.json                 # npm package manifest
 │
@@ -108,9 +109,11 @@ npm run build-storybook # Static build for deployment
 | **Colors & Tokens**  | `src/stories/Tokens.mdx`              | Magenta/cyan brand ramps, semantic brand tokens, neutral/status colors, typography scale, spacing, radii, shadows                                                                       | `src/css/tokens.css`; `DESIGN.md` §2–4                   |
 | **Components**       | `src/stories/Components.stories.tsx`  | Modern neon button system (primary, glow, secondary, ghost, danger), cards, modals, drawers, toasts, tooltips, alerts, tabs, nav, inputs, toggles, selects, textareas, texture overlays | `src/react/components/`; `src/css/components.css`        |
 | **Textures**         | `src/stories/Textures.stories.tsx`    | All texture categories with density variants: scanline, halftone, dot matrix, stripes, crosshatch, checkerboard, noise, vignette, separators, surfaces & callouts                              | `src/css/textures.css`; `src/css/callouts.css`; `DESIGN.md` |
-| **Icons & Logos**    | `src/stories/Icons.stories.tsx`       | Curated icon set, logo variants, brand application rules, contextual previews                                                                                                           | `build/` directory; `src/react/components/Icon.tsx`      |
+| **Icons & Logos**    | `src/react/components/Icon.stories.tsx`, `src/stories/Icons.mdx`, `src/stories/Logos.mdx` | All 34 canonical Lucide glyphs, aliases, loader motion, logo variants, brand application rules | `THIRD_PARTY_NOTICES.md`; `build/`; `src/react/components/Icon.tsx` |
 | **Theme / Projects** | `src/stories/ThemeToggle.stories.tsx` | Light/dark/system theme switching and project accent overrides                                                                                                                          | `src/react/theme/`; `src/css/projects.css`               |
 | **Overview**         | `src/stories/Overview.mdx`            | Design principles, voice/tone, anti-patterns, reuse workflow                                                                                                                            | `DESIGN.md`; `SKILL.md`; `CONSUMER_GUIDE.md`             |
+
+Additional parity galleries cover Modal sizes, Drawer sides/scrim, Select labels/states, Radio states, navigation accents, the 53 Button records, and generic page-header/filter-bar composites. Penpot Badge default Tone=info maps to explicit `variant="info"`; the legacy omitted/default Badge remains neutral. Modal adds optional `size`, FormGroup adds optional `labelFor`, and IconName adds canonical Lucide names while preserving aliases. No runtime icon dependency is required.
 
 ## Quick Start
 

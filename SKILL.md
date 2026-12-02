@@ -279,3 +279,16 @@ import logo from '7k-design-system/build/logos/logo-7k.svg';
 import logoLight from '7k-design-system/build/logos/logo-7k-light.svg';
 import icon from '7k-design-system/build/icons/icon.svg';
 ```
+
+## Penpot revn 331 parity contracts
+
+- Dark `--text-placeholder` is `--neutral-300`; light remains `--neutral-400`. `--text-display` is `clamp(48px, 8vw, 96px)`.
+- Use `.pixel-display` for the registered Geist Pixel 400 / 48px / 1.2 typography asset. The other mapped heading/body utilities use the full tracking and line-height pairs in `DESIGN.md`.
+- Penpot Badge default Tone=info is `<Badge variant="info">`. Keep omitted/`default` Badges neutral for compatibility.
+- Modal supports optional `size="sm" | "md" | "lg"` (default `md`) with 360/424/560px widths and viewport caps. Modal/Drawer share a 60% black scrim; Drawer is 320px wide. No standalone Scrim export is needed.
+- Keep Select native. Use `<FormGroup label="…" labelFor="field-id"><Select id="field-id" /></FormGroup>` for Label=on and `aria-label` for Label=off. The shell supplies secondary text and a 24px ChevronDown; Listbox covers the open state.
+- Use `className` for `checkbox-accent`, `radio-accent`, `toggle-accent`, `avatar-accent`, `avatar-group`, `nav-item-accent`, and `tab-accent`. Do not invent parallel accent props.
+- Radio is circular and 16px; circle-only usage omits `label` and supplies `aria-label`. Preserve native focus behavior.
+- `IconName` includes all 34 canonical Lucide names. Legacy `icon`, `close`, `success`, `danger`, and `warning` aliases remain. Geometry and notices come from `lucide-static@1.85.0` without a runtime dependency; `loader-circle` uses `spin-steps`.
+- Generic `.page-header*` and `.filter-bar*` classes are CSS-only composition. Do not add route, tenant, search-param, sticky-offset, or data-fetching behavior to DS.
+- Preserve all code-only effects, textures, aliases, motion tokens, ambient keyframes, and reduced-motion rules. Static Penpot artwork is not a deletion instruction.

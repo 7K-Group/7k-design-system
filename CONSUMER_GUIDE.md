@@ -84,8 +84,9 @@ import '7k-design-system/css/animations';
   <option>Option 2</option>
 </select>
 
-<!-- Badges -->
-<span class="badge">Default</span>
+<!-- Badges: omitted/default remains neutral; Penpot default Tone=info is explicit -->
+<span class="badge">Legacy neutral default</span>
+<span class="badge badge-info">Penpot info default</span>
 <span class="badge badge-success">Success</span>
 <span class="badge badge-danger">Danger</span>
 
@@ -241,12 +242,14 @@ function ThemeAwareComponent() {
 
 ```tsx
 <Badge
-  variant="default" // 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'
+  variant="default" // 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'inverted'
   role="status"
 >
   Status
 </Badge>
 ```
+
+Omitted/`default` remains the neutral compatibility surface. Use `variant="info"` when mapping Penpot's default Badge tone; do not silently change existing default badges.
 
 #### Card
 
@@ -260,7 +263,7 @@ function ThemeAwareComponent() {
 #### Modal
 
 ```tsx
-<Modal open={isOpen} onClose={close} texture="noise" aria-labelledby="modal-title">
+<Modal open={isOpen} onClose={close} size="md" texture="noise" aria-labelledby="modal-title">
   <ModalHeader>
     <h2 id="modal-title">Title</h2>
   </ModalHeader>
@@ -271,7 +274,7 @@ function ThemeAwareComponent() {
 </Modal>
 ```
 
-Accessibility notes: `Modal` closes on **Escape**, traps **Tab** focus inside the dialog while open, and restores focus to the triggering element on close. Always pass `aria-labelledby` (or `aria-label`). `Drawer` supports Escape and focus restoration as well.
+Accessibility notes: `Modal` closes on **Escape**, traps **Tab** focus inside the dialog while open, and restores focus to the triggering element on close. Always pass `aria-labelledby` (or `aria-label`). `Drawer` supports Escape and focus restoration as well. `size` is optional and defaults to `md`; sm/md/lg map to 360/424/560px with viewport caps. Modal and Drawer use a shared 60% black scrim; Drawer is 320px wide with a viewport cap.
 
 #### Toast
 
@@ -302,13 +305,18 @@ Mount toasts in a fixed container at the top of your app (they use `role="status
 #### Forms
 
 ```tsx
-<Checkbox label="Accept" />
-<Radio label="Option" name="group" />
-<Toggle label="Enable" checked={on} onChange={setOn} />
-<Select><option>A</option></Select>
+<Checkbox label="Accept" className="checkbox-accent" />
+<Radio label="Option" name="group" className="radio-accent" />
+<Toggle label="Enable" checked={on} onChange={setOn} className="toggle-accent" />
+<FormGroup label="Reason" labelFor="reason">
+  <Select id="reason"><option>A</option></Select>
+</FormGroup>
+<Select aria-label="Visual label off"><option>A</option></Select>
 <Listbox options={[{ value: 'a', label: 'A' }]} value={v} onChange={setV} />
 <Textarea rows={4} />
 ```
+
+Select retains its native select ref and props. `FormGroup labelFor` supplies the associated Label=on composition; use `aria-label` when the visual label is off. A closed Select renders no dropdown, while Listbox provides the styled open composition. Accent states use the existing className recipes—no additional accent props are needed.
 
 #### Data display (1.3.0)
 
@@ -334,6 +342,22 @@ Mount toasts in a fixed container at the top of your app (they use `role="status
 `DataTable` composes the `.table` classes: mono uppercase headers, sortable-column buttons, skeleton rows while `loading`, an `empty` slot when there are no rows, and a stacked-card transform on narrow viewports (≤640px, each cell labelled via `data-label`).
 
 Form notes: passing `error` to `Input` adds the `.error` class (danger border) and wires `aria-invalid` + an alert-role message automatically (for `Textarea`/`Select`, add the `error` class and `aria-invalid` manually). Custom `Checkbox`/`Radio`/`Toggle` render a visually-hidden native input — keyboard focus shows a magenta focus ring on the custom control via `:focus-visible`. `Tabs` supports full arrow-key / Home / End navigation with roving tabindex per the ARIA tabs pattern.
+
+#### Icons
+
+```tsx
+import { Icon } from '7k-design-system/react';
+
+<Icon name="search" />
+<Icon name="external-link" />
+<Icon name="icon" /> // Legacy alias of clock.
+```
+
+The 34 canonical Lucide names are exported through `IconName`. All glyphs inherit `currentColor` and use 24×24 geometry with 2px strokes. Existing `icon`, `close`, `success`, `danger`, and `warning` aliases remain. `loader-circle` uses reduced-motion-aware `spin-steps`. See `THIRD_PARTY_NOTICES.md` for Lucide/Feather licensing; no additional runtime dependency is required.
+
+#### Generic CSS composites
+
+`.page-header`, `.page-header-row`, `.page-header-title`, `.page-header-lede`, `.page-header-actions`, `.filter-bar`, `.filter-bar-search`, and `.filter-bar .tag-group` provide layout only. They do not include routing, search-param, tenant, sticky-offset, or data-fetching behavior. `.pixel-display` provides the registered 48px Geist Pixel composition.
 
 ---
 

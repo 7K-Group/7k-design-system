@@ -84,6 +84,7 @@ export interface CardProps extends BaseProps {
 export interface ModalProps extends BaseProps {
   open?: boolean;
   onClose?: () => void;
+  size?: 'sm' | 'md' | 'lg';
   texture?: Texture;
   role?: string;
   'aria-labelledby'?: string;
@@ -196,6 +197,7 @@ export interface ColorSwatchProps extends BaseProps {
 
 export interface FormGroupProps extends BaseProps {
   label?: ReactNode;
+  labelFor?: string;
   error?: string;
 }
 
@@ -297,19 +299,43 @@ export interface ListboxProps extends BaseProps {
 }
 
 export type IconName =
-  | 'icon'
-  | 'close'
+  | 'building-2'
+  | 'check'
   | 'chevron-down'
-  | 'chevron-up'
   | 'chevron-left'
   | 'chevron-right'
-  | 'check'
-  | 'minus'
-  | 'plus'
-  | 'menu'
-  | 'sun'
-  | 'moon'
+  | 'chevron-up'
+  | 'chevrons-up-down'
+  | 'circle'
+  | 'circle-check-big'
+  | 'circle-user-round'
+  | 'circle-x'
+  | 'clock'
+  | 'copy'
+  | 'download'
+  | 'external-link'
+  | 'folder-git-2'
+  | 'git-branch'
+  | 'git-fork'
+  | 'globe'
   | 'info'
+  | 'key-round'
+  | 'layout-grid'
+  | 'list'
+  | 'loader-circle'
+  | 'log-out'
+  | 'menu'
+  | 'minus'
+  | 'moon'
+  | 'plus'
+  | 'search'
+  | 'shield-alert'
+  | 'sun'
+  | 'triangle-alert'
+  | 'x'
+  /* Legacy public aliases — retained for compatibility. */
+  | 'icon'
+  | 'close'
   | 'warning'
   | 'danger'
   | 'success';

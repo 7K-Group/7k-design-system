@@ -1,11 +1,15 @@
 import { forwardRef } from 'react';
 import type { SelectProps, TextareaProps } from '../types';
+import { Icon } from './Icon';
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ children, className = '', style, ...rest }, ref) => (
-    <select ref={ref} className={`select-native ${className}`} style={style} {...rest}>
-      {children}
-    </select>
+    <span className="select-shell">
+      <select ref={ref} className={`select-native ${className}`} style={style} {...rest}>
+        {children}
+      </select>
+      <Icon name="chevron-down" size={24} className="select-chevron" />
+    </span>
   )
 );
 Select.displayName = 'Select';

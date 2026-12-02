@@ -84,6 +84,7 @@ export interface CardProps extends BaseProps {
 export interface ModalProps extends BaseProps {
   open?: boolean;
   onClose?: () => void;
+  size?: 'sm' | 'md' | 'lg';
   texture?: Texture;
   role?: string;
   'aria-labelledby'?: string;
@@ -196,6 +197,7 @@ export interface ColorSwatchProps extends BaseProps {
 
 export interface FormGroupProps extends BaseProps {
   label?: ReactNode;
+  labelFor?: string;
   error?: string;
 }
 

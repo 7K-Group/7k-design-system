@@ -14,6 +14,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
       children,
       open = false,
       onClose,
+      size = 'md',
       texture,
       role = 'dialog',
       'aria-labelledby': ariaLabelledBy,
@@ -76,6 +77,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
 
     const classes = [
       'modal',
+      `modal-${size}`,
       texture ? textureClassMap[texture] || textureClassMap.texture : '',
       className,
     ]
@@ -92,7 +94,6 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
           inset: 0,
           display: 'grid',
           placeItems: 'center',
-          background: 'rgba(0,0,0,0.7)',
           zIndex: 'var(--z-modal)',
         }}
       >

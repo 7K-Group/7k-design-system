@@ -6,13 +6,18 @@ const tokens = readFileSync(resolve(__dirname, '../src/css/tokens.css'), 'utf8')
 const themes = readFileSync(resolve(__dirname, '../src/css/themes.css'), 'utf8');
 const base = readFileSync(resolve(__dirname, '../src/css/base.css'), 'utf8');
 const animations = readFileSync(resolve(__dirname, '../src/css/animations.css'), 'utf8');
+const components = readFileSync(resolve(__dirname, '../src/css/components.css'), 'utf8');
+
+function cssDeclarations(css: string, selector: string): string {
+  const start = css.indexOf(selector);
+  expect(start, `Missing selector ${selector}`).toBeGreaterThanOrEqual(0);
+  const open = css.indexOf('{', start);
+  const close = css.indexOf('}', open);
+  return css.slice(open + 1, close);
+}
 
 function declarations(selector: string): string {
-  const start = base.indexOf(selector);
-  expect(start, `Missing selector ${selector}`).toBeGreaterThanOrEqual(0);
-  const open = base.indexOf('{', start);
-  const close = base.indexOf('}', open);
-  return base.slice(open + 1, close);
+  return cssDeclarations(base, selector);
 }
 
 describe('Penpot revn 331 foundation parity', () => {
@@ -52,6 +57,65 @@ describe('Penpot revn 331 foundation parity', () => {
     expect(block).toContain('font-weight: var(--weight-regular);');
     expect(block).toContain('line-height: 1.2;');
     expect(block).toContain('letter-spacing: var(--tracking-normal);');
+  });
+
+  it('maps Modal and Drawer dimensions with a shared 60% scrim', () => {
+    for (const [selector, width] of [
+      ['.modal-sm {', '360px'],
+      ['.modal-md {', '424px'],
+      ['.modal-lg {', '560px'],
+    ] as const) {
+      const block = cssDeclarations(components, selector);
+      expect(block).toContain(`width: ${width};`);
+      expect(block).toContain('max-width: calc(100vw - 32px);');
+    }
+    expect(cssDeclarations(components, '.modal-backdrop,\n.drawer-backdrop {')).toContain(
+      'background: rgb(0 0 0 / 60%);'
+    );
+    const drawer = cssDeclarations(components, '.drawer {');
+    expect(drawer).toContain('width: 320px;');
+    expect(drawer).toContain('max-width: calc(100vw - 32px);');
+  });
+
+  it('maps Select secondary text and linked chevron without changing input roles', () => {
+    expect(cssDeclarations(components, '.select-shell {')).toContain('position: relative;');
+    const select = cssDeclarations(components, '.select-shell .select-native {');
+    expect(select).toContain('color: var(--text-secondary);');
+    expect(select).toContain('padding-right: 44px;');
+    const chevron = cssDeclarations(components, '.select-shell .select-chevron {');
+    expect(chevron).toContain('pointer-events: none;');
+    expect(chevron).toContain('color: var(--text-secondary);');
+    expect(components).not.toContain("background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'");
+  });
+
+  it('uses circular Radio geometry and text-primary while preserving focus', () => {
+    expect(cssDeclarations(components, '.radio {')).toContain('color: var(--text-primary);');
+    expect(cssDeclarations(components, '.radio-circle {')).toContain('border-radius: 50%;');
+    expect(cssDeclarations(components, '.radio.selected .radio-circle::after {')).toContain(
+      'border-radius: 50%;'
+    );
+    expect(components).toContain('.radio:has(input:focus-visible) .radio-circle');
+  });
+
+  it('provides generic page-header and filter-bar CSS without Inari sticky positioning', () => {
+    for (const selector of [
+      '.page-header {',
+      '.page-header-breadcrumb {',
+      '.page-header-row {',
+      '.page-header-title {',
+      '.page-header-lede {',
+      '.page-header-actions {',
+      '.filter-bar {',
+      '.filter-bar .tag-group {',
+      '.filter-bar .tag {',
+      '.filter-bar-search {',
+    ]) {
+      expect(cssDeclarations(components, selector).length).toBeGreaterThan(0);
+    }
+    const filter = cssDeclarations(components, '.filter-bar {');
+    expect(filter).not.toContain('position: sticky');
+    expect(filter).not.toContain('top: 56px');
+    expect(filter).not.toContain('z-index');
   });
 
   it('wires LoaderCircle to the preserved stepped rotation', () => {

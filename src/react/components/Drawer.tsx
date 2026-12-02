@@ -70,7 +70,6 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
           inset: 0,
           display: 'flex',
           justifyContent: side === 'left' ? 'flex-start' : 'flex-end',
-          background: 'rgba(0,0,0,0.7)',
           zIndex: 'var(--z-modal)',
         }}
       >

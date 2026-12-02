@@ -179,7 +179,7 @@
   --text-primary: var(--neutral-50); /* headlines, body */
   --text-secondary: var(--neutral-300); /* lede, card body */
   --text-tertiary: var(--neutral-400); /* captions, mono labels (WCAG AA on dark surfaces) */
-  --text-placeholder: var(--neutral-500); /* form hints (exempt: placeholder) */
+  --text-placeholder: var(--neutral-300); /* form hints (AA on bg.raised) */
   --text-disabled: var(--neutral-600); /* truly inactive (WCAG-exempt, kept discernible) */
   --text-inverse: var(--neutral-void); /* on light surfaces */
 
@@ -229,7 +229,7 @@
   --font-pixel: 'Geist Pixel', monospace;
 
   /* Type scale — new spec: Geist sans for text, Geist Mono for labels/code, Geist Pixel for ornamental */
-  --text-display: clamp(48px, 8vw, 160px); /* Geist, 900 weight, -0.04em */
+  --text-display: clamp(48px, 8vw, 96px); /* Geist, 900 weight, -0.04em */
   --text-body-fluid: clamp(0.9375rem, 0.875rem + 0.2vw, 1rem); /* 15-16px fluid body */
   --text-7xl: 7.5rem; /* 120px — legacy */
   --text-6xl: 5.5rem; /* 88px — legacy */

@@ -46,6 +46,17 @@ export const Avatars: Story = {
       <Avatar size="sm" initials="7K" />
       <Avatar initials="NK" />
       <Avatar size="lg" initials="AI" circle />
+      <Avatar initials="AC" className="avatar-accent" />
+    </div>
+  ),
+};
+
+export const AvatarGroup: Story = {
+  render: () => (
+    <div className="avatar-group" aria-label="Assigned users">
+      <Avatar initials="7K" />
+      <Avatar initials="NK" className="avatar-accent" />
+      <Avatar initials="AI" circle />
     </div>
   ),
 };

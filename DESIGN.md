@@ -272,9 +272,9 @@ All ramps follow the same 11-step pattern (50 = lightest, 950 = darkest). Two ex
 | `--neutral-50`   | `#FAFAFB` | —                                                | `--bg-base`, `--bg-void`                                 |
 | `--neutral-100`  | `#EEEEF1` | —                                                | `--bg-elevated`                                          |
 | `--neutral-200`  | `#D7D7DC` | —                                                | `--bg-raised`, `--status-neutral-bg`                     |
-| `--neutral-300`  | `#B0B0B8` | `--text-secondary`                               | `--bg-overlay`, `--text-disabled`, `--status-neutral-fg` |
+| `--neutral-300`  | `#B0B0B8` | `--text-secondary`, `--text-placeholder`       | `--bg-overlay`, `--text-disabled`, `--status-neutral-fg` |
 | `--neutral-400`  | `#82828A` | `--text-tertiary`, `--status-neutral`            | `--bg-pressed`, `--text-placeholder`                     |
-| `--neutral-500`  | `#6B6B72` | `--text-placeholder`                             | `--text-secondary`                                       |
+| `--neutral-500`  | `#6B6B72` | —                                                | `--text-secondary`                                       |
 | `--neutral-600`  | `#50505A` | `--text-disabled`                                | —                                                        |
 | `--neutral-700`  | `#3A3A42` | `--bg-pressed`                                   | —                                                        |
 | `--neutral-800`  | `#26262B` | `--bg-overlay`, `--status-neutral-bg`            | —                                                        |
@@ -359,8 +359,8 @@ Each has a full 11-step scale (50–950). Never use directly — always go throu
 | -------------------- | ---------------- | --------------- | ----------------------------------- |
 | `--text-primary`     | `--neutral-50`   | `--neutral-900` | Headlines, body paragraphs, labels. |
 | `--text-secondary`   | `--neutral-300`  | `--neutral-500` | Lede, card body, subtle headings.   |
-| `--text-tertiary`    | `--neutral-500`  | `--neutral-400` | Captions, mono labels, metadata.    |
-| `--text-placeholder` | `--neutral-500`  | `--neutral-400` | Form field hints and placeholders.  |
+| `--text-tertiary`    | `--neutral-400`  | `--neutral-400` | Captions, mono labels, metadata.    |
+| `--text-placeholder` | `--neutral-300`  | `--neutral-400` | Form field hints and placeholders.  |
 | `--text-disabled`    | `--neutral-600`  | `--neutral-300` | Truly inactive elements.            |
 | `--text-inverse`     | `--neutral-void` | `--neutral-50`  | Text on inverted/dark surfaces.     |
 
@@ -487,19 +487,21 @@ Semantic colors exist **only** for status indication. Each maps to exactly one m
 
 ### Type scale — engineering blueprint
 
-| Token               | Size                      | Family / Weight                 | Usage                                                 |
-| ------------------- | ------------------------- | ------------------------------- | ----------------------------------------------------- |
-| `--text-display`    | `clamp(48px, 8vw, 160px)` | Geist 900 -0.04em               | Hero numerals, giant headlines                        |
-| `--text-h1`         | 4rem (64px)               | Geist 700 -0.04em               | Page titles                                           |
-| `--text-h2`         | 3rem (48px)               | Geist 700 -0.03em               | Section titles                                        |
-| `--text-h3`         | 2rem (32px)               | Geist 600 -0.02em               | Sub-section headers                                   |
-| `--text-h4`         | 1.5rem (24px)             | Geist 600 -0.02em               | Card titles                                           |
-| `--text-body-lg`    | 1.125rem (18px)           | Geist 400 -0.01em               | Larger body / lede                                    |
-| `--text-body`       | 1rem (16px)               | Geist 400 -0.01em               | Body paragraphs                                       |
-| `--text-body-sm`    | 0.875rem (14px)           | Geist 400 -0.01em               | Secondary text                                        |
-| `--text-caption`    | 0.75rem (12px)            | Geist 500                       | Metadata, timestamps                                  |
-| `--text-mono-label` | 0.6875rem (11px)          | Geist Mono 500 0.12em uppercase | Labels, badges, form labels — the "connective tissue" |
-| `--text-mono-body`  | 0.8125rem (13px)          | Geist Mono 400                  | Code blocks, tabular data                             |
+| Token               | Size                      | Family / Weight / tracking / line height       | Usage                                                 |
+| ------------------- | ------------------------- | ----------------------------------------------- | ----------------------------------------------------- |
+| `--text-display`    | `clamp(48px, 8vw, 96px)`  | Geist 900 · -0.04em · 1.2                       | Hero numerals, giant headlines                        |
+| `--text-h1`         | 4rem (64px)               | Geist 700 · -0.02em · 1.2                       | Page titles                                           |
+| `--text-h2`         | 3rem (48px)               | Geist 700 · -0.02em · 1.2                       | Section titles                                        |
+| `--text-h3`         | 2rem (32px)               | Geist 600 · -0.01em · 1.2                       | Sub-section headers                                   |
+| `--text-h4`         | 1.5rem (24px)             | Geist 600 · -0.01em · 1.2                       | Card titles                                           |
+| `--text-body-lg`    | 1.125rem (18px)           | Geist 400 · normal · 1.2                        | Larger body / lede                                    |
+| `--text-body`       | 1rem (16px)               | Geist 400 · normal · 1.2                        | Body paragraphs                                       |
+| `--text-body-sm`    | 0.875rem (14px)           | Geist 400 · normal · 1.2                        | Secondary text                                        |
+| `--text-caption`    | 0.75rem (12px)            | Geist 500 · 0.02em · 1.2                        | Metadata, timestamps                                  |
+| `--text-mono-label` | 0.6875rem (11px)          | Geist Mono 500 · 0.06em · 1.2 · uppercase       | Mono-label utility and schematic metadata             |
+| `--text-mono-body`  | 0.8125rem (13px)          | Geist Mono 400 · normal · 1.2                   | Mono body; legacy code/pre rules remain 1.5           |
+
+The registered `text/pixel-display` asset is exposed as `.pixel-display`: Geist Pixel 400, `var(--text-4xl)` (48px), line-height 1.2, and normal tracking.
 
 ### Legacy alignment tokens (deprecated but kept for compatibility)
 
@@ -539,12 +541,12 @@ Semantic colors exist **only** for status indication. Each maps to exactly one m
 
 ### Mono-label language — "connective tissue"
 
-Every label, badge, form label, tab, breadcrumb, and status indicator uses `--text-mono-label` (Geist Mono, 11px, 500 weight, 0.12em uppercase). This creates the engineering-blueprint aesthetic: the reader always knows which layer they are looking at because the meta-information reads like a schematic.
+The `.mono-label` utility uses `--text-mono-label` (Geist Mono, 11px, 500 weight, 0.06em uppercase, line-height 1.2). Explicit component rules such as buttons and badges retain their established 0.12em treatment as compatibility surface. This creates the engineering-blueprint aesthetic without forcing a parallel prop or token model.
 
 ### Numerics
 
 - All data / metrics use `font-family: var(--font-mono)` with `font-variant-numeric: tabular-nums`
-- Display: -0.04em, h1: -0.04em, h2: -0.03em, h3: -0.02em, h4: -0.02em
+- Display: -0.04em; h1/h2: -0.02em; h3/h4: -0.01em. All registered display/heading assets use line-height 1.2.
 
 ## 4. Spacing
 
@@ -988,10 +990,12 @@ import { Input } from '7k-design-system/react';
 ```typescript
 import { Badge } from '7k-design-system/react';
 
-<Badge variant="default" role="status">   // 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral'
+<Badge variant="default" role="status">   // 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'inverted'
   Status
 </Badge>
 ```
+
+Penpot's default Tone=info maps to explicit `<Badge variant="info">`. The existing omitted/`default` prop remains the raised neutral surface for compatibility; do not migrate consumers by silently flipping defaults.
 
 **CSS classes applied:**
 
@@ -1018,7 +1022,7 @@ import { Card, CardHeader, CardBody } from '7k-design-system/react';
 ```typescript
 import { Modal, ModalHeader, ModalFooter } from '7k-design-system/react';
 
-<Modal open={isOpen} onClose={close} texture="noise" aria-labelledby="modal-title">
+<Modal open={isOpen} onClose={close} size="md" texture="noise" aria-labelledby="modal-title">
   <ModalHeader>
     <h2 id="modal-title">Modal Title</h2>
   </ModalHeader>
@@ -1029,9 +1033,9 @@ import { Modal, ModalHeader, ModalFooter } from '7k-design-system/react';
 </Modal>
 ```
 
-**CSS classes applied:** `.modal`, `.modal-backdrop`, `.modal-header`, `.modal-footer`, texture variants
+**CSS classes applied:** `.modal`, `.modal-sm` | `.modal-md` | `.modal-lg`, `.modal-backdrop`, `.modal-header`, `.modal-footer`, texture variants
 
-**Behavior:** Renders a fixed backdrop with `role="dialog"`, `aria-modal="true"`, and focus management. Body scroll is locked while open.
+**Behavior:** Renders a fixed backdrop with `role="dialog"`, `aria-modal="true"`, and focus management. Body scroll is locked while open. Additive `size` defaults to `md`; sm/md/lg widths are 360/424/560px with a viewport cap. Modal and Drawer share the CSS 60% black scrim; no standalone Scrim component is required.
 
 ### Drawer
 
@@ -1044,6 +1048,8 @@ import { Drawer } from '7k-design-system/react';
 ```
 
 **CSS classes applied:** `.drawer`, `.drawer-backdrop`, texture variants
+
+The panel retains `side="left" | "right"`, uses the registered 320px width with a small-viewport cap, and shares the 60% black scrim.
 
 ### Toast
 
@@ -1123,20 +1129,37 @@ import { Checkbox, Radio, Toggle } from '7k-design-system/react';
 
 **CSS classes applied:** `.checkbox`, `.radio`, `.toggle`
 
+Use existing `className` composition for `checkbox-accent`, `radio-accent`, and `toggle-accent`; no parallel accent props are required. Radio uses a circular 16px control, `text-primary` labeling, native keyboard focus, and supports circle-only usage with `aria-label` and no `label`.
+
 ### Select & Textarea
 
 ```typescript
-import { Select, Textarea } from '7k-design-system/react';
+import { Select, Textarea, FormGroup } from '7k-design-system/react';
 
-<Select>
-  <option>One</option>
-  <option>Two</option>
-</Select>
+<FormGroup label="Reason" labelFor="reason">
+  <Select id="reason">
+    <option>One</option>
+    <option>Two</option>
+  </Select>
+</FormGroup>
 
 <Textarea rows={4} />
 ```
 
-**CSS classes applied:** `.select-native`, `.textarea`
+**CSS classes applied:** `.select-shell`, `.select-native`, `.select-chevron`, `.textarea`
+
+Select remains a native `<select>` with the same forwarded ref, className, style, and native props. The shell adds a 24px `currentColor` ChevronDown and secondary text; a closed Select renders no dropdown. Use `FormGroup labelFor` for Label=on and an `aria-label` for Label=off. The existing Listbox composition documents the open state. FormGroup retains its legacy span when `labelFor` is omitted.
+
+### Icon
+
+```tsx
+import { Icon } from '7k-design-system/react';
+
+<Icon name="search" size={24} />
+<Icon name="icon" /> // Legacy alias of clock.
+```
+
+All 34 registered Lucide names use exact `lucide-static@1.85.0` geometry, a 24×24 viewBox, `currentColor`, 2px strokes, and round caps/joins. Legacy aliases remain available. `LoaderCircle` composes the existing `spin-steps` animation and reduced-motion handling. See `THIRD_PARTY_NOTICES.md`; no runtime icon dependency is added.
 
 ### TextureOverlay
 

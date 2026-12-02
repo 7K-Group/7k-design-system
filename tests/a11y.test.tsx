@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { Button, Input, Badge, ThemeProvider, ThemeToggle, Stat, EmptyState, DataTable } from '../src/react';
+import { Button, Input, Badge, ThemeProvider, ThemeToggle, Stat, EmptyState, DataTable, Modal, Drawer, Select, FormGroup, Radio, Icon } from '../src/react';
 
 expect.extend(toHaveNoViolations);
 
@@ -118,6 +118,62 @@ describe('Accessibility - DataTable', () => {
   it('has no violations in empty state', async () => {
     const results = await testA11y(
       <DataTable columns={columns} rows={[]} rowKey="id" empty={<EmptyState title="No rows" />} />
+    );
+    expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Accessibility - Penpot revn 331 contracts', () => {
+  it.each(['sm', 'md', 'lg'] as const)('has no violations for Modal size %s', async (size) => {
+    const results = await testA11y(
+      <Modal open size={size} aria-label={`${size} dialog`}>
+        <p>Dialog content</p>
+        <Button>Continue</Button>
+      </Modal>
+    );
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no violations for either Drawer side', async () => {
+    const results = await testA11y(
+      <>
+        <Drawer open side="left" aria-label="Left details">Left content</Drawer>
+        <Drawer open side="right" aria-label="Right details">Right content</Drawer>
+      </>
+    );
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no violations for Select labels on and off', async () => {
+    const results = await testA11y(
+      <>
+        <FormGroup label="Reason" labelFor="reason">
+          <Select id="reason" defaultValue="one"><option value="one">One</option></Select>
+        </FormGroup>
+        <Select aria-label="Unlabelled visual select" defaultValue="two"><option value="two">Two</option></Select>
+      </>
+    );
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no violations for labelled and circle-only Radio usage', async () => {
+    const results = await testA11y(
+      <>
+        <Radio name="accessible-radio" label="Labelled" />
+        <Radio name="accessible-radio" aria-label="Circle only" />
+        <Radio name="accessible-radio" label="Accent" checked className="radio-accent" onChange={() => undefined} />
+      </>
+    );
+    expect(results).toHaveNoViolations();
+  });
+
+  it('renders decorative canonical icons without accessibility violations', async () => {
+    const results = await testA11y(
+      <div>
+        <Icon name="search" />
+        <Icon name="external-link" />
+        <Icon name="loader-circle" />
+      </div>
     );
     expect(results).toHaveNoViolations();
   });

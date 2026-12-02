@@ -92,3 +92,14 @@ export const Types: Story = {
     </div>
   ),
 };
+
+export const PenpotStates: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, width: 240 }}>
+      <Input label="Default" placeholder="Placeholder" />
+      <Input label="Focus" placeholder="Focused" autoFocus />
+      <Input label="Error" error="Required" value="Invalid" onChange={() => undefined} />
+      <Input label="Disabled" value="Disabled" disabled onChange={() => undefined} />
+    </div>
+  ),
+};

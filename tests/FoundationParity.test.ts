@@ -79,6 +79,7 @@ describe('Penpot revn 331 foundation parity', () => {
 
   it('maps Select secondary text and linked chevron without changing input roles', () => {
     expect(cssDeclarations(components, '.select-shell {')).toContain('position: relative;');
+    expect(cssDeclarations(components, '.select-shell[hidden] {')).toContain('display: none;');
     const legacySelect = cssDeclarations(components, '.select-native {\n  appearance: none;');
     expect(legacySelect).toContain('appearance: none;');
     expect(legacySelect).toContain('background-image: url(');
@@ -95,9 +96,14 @@ describe('Penpot revn 331 foundation parity', () => {
   it('uses circular Radio geometry and text-primary while preserving focus', () => {
     expect(cssDeclarations(components, '.radio {')).toContain('color: var(--text-primary);');
     expect(cssDeclarations(components, '.radio-circle {')).toContain('border-radius: 50%;');
-    expect(cssDeclarations(components, '.radio.selected .radio-circle::after {')).toContain(
-      'border-radius: 50%;'
-    );
+    expect(
+      cssDeclarations(
+        components,
+        '.radio.selected .radio-circle::after,\n.radio:has(input:checked) .radio-circle::after {'
+      )
+    ).toContain('border-radius: 50%;');
+    expect(components).toContain('.radio:has(input:checked) .radio-circle');
+    expect(components).toContain('.radio-accent:has(input:checked) .radio-circle');
     expect(components).toContain('.radio:has(input:focus-visible) .radio-circle');
   });
 

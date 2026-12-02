@@ -352,6 +352,9 @@
   display: block;
   width: 100%;
 }
+.select-shell[hidden] {
+  display: none;
+}
 .select-shell .select-native {
   background-image: none;
   padding-right: 44px;
@@ -500,20 +503,24 @@
   place-items: center;
   transition: background 100ms;
 }
-.radio.selected .radio-circle {
+.radio.selected .radio-circle,
+.radio:has(input:checked) .radio-circle {
   background: var(--color-paper);
 }
-.radio.selected .radio-circle::after {
+.radio.selected .radio-circle::after,
+.radio:has(input:checked) .radio-circle::after {
   content: '';
   width: 6px;
   height: 6px;
   background: var(--color-ink);
   border-radius: 50%;
 }
-.radio-accent.selected .radio-circle {
+.radio-accent.selected .radio-circle,
+.radio-accent:has(input:checked) .radio-circle {
   background: var(--brand-secondary);
 }
-.radio-accent.selected .radio-circle::after {
+.radio-accent.selected .radio-circle::after,
+.radio-accent:has(input:checked) .radio-circle::after {
   background: var(--color-ink);
 }
 .radio:has(input:focus-visible) .radio-circle {

@@ -4,7 +4,7 @@ import { Icon } from './Icon';
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ children, className = '', style, ...rest }, ref) => (
-    <span className="select-shell">
+    <span className="select-shell" hidden={rest.hidden}>
       <select ref={ref} className={`select-native ${className}`} style={style} {...rest}>
         {children}
       </select>

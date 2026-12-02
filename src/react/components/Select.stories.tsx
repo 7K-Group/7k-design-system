@@ -3,6 +3,7 @@ import { expect, userEvent } from 'storybook/test';
 import { Select } from './Select';
 import { FormGroup } from './Form';
 import { Listbox } from './Listbox';
+import type { SelectProps } from '../types';
 
 const options = ['Selected option', 'Second option', 'Third option'];
 const meta = {
@@ -17,7 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function NativeSelect({ id = 'select', labelled = false, ...props }: { id?: string; labelled?: boolean; disabled?: boolean; className?: string; autoFocus?: boolean }) {
+function NativeSelect({ id = 'select', labelled = false, ...props }: SelectProps & { labelled?: boolean }) {
   return <Select id={id} defaultValue="selected" {...(labelled ? {} : { 'aria-label': 'Select option' })} {...props}>
     <option value="selected">Selected option</option>
     {options.slice(1).map((option) => <option key={option} value={option}>{option}</option>)}
@@ -35,7 +36,10 @@ export const States: Story = {
   render: () => <div style={{ display: 'grid', gap: 16, width: 240 }}>
     <NativeSelect id="default-select" />
     <NativeSelect id="focus-select" autoFocus />
-    <NativeSelect id="error-select" className="error" />
+    <div>
+      <NativeSelect id="error-select" className="error" aria-invalid="true" aria-describedby="error-select-message" />
+      <span id="error-select-message" className="field-error">Required</span>
+    </div>
     <NativeSelect id="disabled-select" disabled />
   </div>,
 };

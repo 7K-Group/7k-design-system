@@ -79,13 +79,17 @@ describe('Penpot revn 331 foundation parity', () => {
 
   it('maps Select secondary text and linked chevron without changing input roles', () => {
     expect(cssDeclarations(components, '.select-shell {')).toContain('position: relative;');
+    const legacySelect = cssDeclarations(components, '.select-native {\n  appearance: none;');
+    expect(legacySelect).toContain('appearance: none;');
+    expect(legacySelect).toContain('background-image: url(');
+    expect(legacySelect).toContain('color: var(--text-secondary);');
+    expect(legacySelect).toContain('padding-right: 36px;');
     const select = cssDeclarations(components, '.select-shell .select-native {');
-    expect(select).toContain('color: var(--text-secondary);');
+    expect(select).toContain('background-image: none;');
     expect(select).toContain('padding-right: 44px;');
     const chevron = cssDeclarations(components, '.select-shell .select-chevron {');
     expect(chevron).toContain('pointer-events: none;');
     expect(chevron).toContain('color: var(--text-secondary);');
-    expect(components).not.toContain("background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'");
   });
 
   it('uses circular Radio geometry and text-primary while preserving focus', () => {

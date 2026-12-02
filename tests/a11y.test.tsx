@@ -1,7 +1,23 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { Button, Input, Badge, ThemeProvider, ThemeToggle, Stat, EmptyState, DataTable, Modal, Drawer, Select, FormGroup, Radio, Icon } from '../src/react';
+import {
+  Avatar,
+  Badge,
+  Button,
+  DataTable,
+  Drawer,
+  EmptyState,
+  FormGroup,
+  Icon,
+  Input,
+  Modal,
+  Radio,
+  Select,
+  Stat,
+  ThemeProvider,
+  ThemeToggle,
+} from '../src/react';
 
 expect.extend(toHaveNoViolations);
 
@@ -134,12 +150,11 @@ describe('Accessibility - Penpot revn 331 contracts', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('has no violations for either Drawer side', async () => {
+  it.each(['left', 'right'] as const)('has no violations for %s Drawer', async (side) => {
     const results = await testA11y(
-      <>
-        <Drawer open side="left" aria-label="Left details">Left content</Drawer>
-        <Drawer open side="right" aria-label="Right details">Right content</Drawer>
-      </>
+      <Drawer open side={side} aria-label={`${side} details`}>
+        {side} content
+      </Drawer>
     );
     expect(results).toHaveNoViolations();
   });
@@ -152,6 +167,36 @@ describe('Accessibility - Penpot revn 331 contracts', () => {
         </FormGroup>
         <Select aria-label="Unlabelled visual select" defaultValue="two"><option value="two">Two</option></Select>
       </>
+    );
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no violations for the described Select error state', async () => {
+    const results = await testA11y(
+      <div>
+        <Select
+          aria-label="Invalid reason"
+          aria-invalid="true"
+          aria-describedby="invalid-reason-message"
+          className="error"
+          defaultValue="one"
+        >
+          <option value="one">One</option>
+        </Select>
+        <span id="invalid-reason-message" className="field-error">
+          Required
+        </span>
+      </div>
+    );
+    expect(results).toHaveNoViolations();
+  });
+
+  it('has no violations for a labelled Avatar group', async () => {
+    const results = await testA11y(
+      <div className="avatar-group" role="group" aria-label="Assigned users">
+        <Avatar initials="7K" />
+        <Avatar initials="NK" className="avatar-accent" />
+      </div>
     );
     expect(results).toHaveNoViolations();
   });

@@ -15,11 +15,11 @@ type Story = StoryObj<typeof meta>;
 
 export const States: Story = {
   render: () => <div style={{ display: 'grid', gap: 12 }}>
-    <Radio name="penpot-radio" label="Default" />
-    <Radio name="penpot-radio" label="Focus" autoFocus />
-    <Radio name="penpot-radio" label="Selected" checked onChange={() => undefined} />
-    <Radio name="penpot-radio" label="Accent" checked className="radio-accent" onChange={() => undefined} />
-    <Radio name="penpot-radio" label="Disabled" disabled />
+    <Radio name="penpot-radio-default" label="Default" />
+    <Radio name="penpot-radio-focus" label="Focus" autoFocus />
+    <Radio name="penpot-radio-selected" label="Selected" checked onChange={() => undefined} />
+    <Radio name="penpot-radio-accent" label="Accent" checked className="radio-accent" onChange={() => undefined} />
+    <Radio name="penpot-radio-disabled" label="Disabled" disabled />
   </div>,
 };
 export const CircleOnly: Story = {

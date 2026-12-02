@@ -111,9 +111,9 @@ npm run build-storybook # Static build for deployment
 | **Textures**         | `src/stories/Textures.stories.tsx`    | All texture categories with density variants: scanline, halftone, dot matrix, stripes, crosshatch, checkerboard, noise, vignette, separators, surfaces & callouts                              | `src/css/textures.css`; `src/css/callouts.css`; `DESIGN.md` |
 | **Icons & Logos**    | `src/react/components/Icon.stories.tsx`, `src/stories/Icons.mdx`, `src/stories/Logos.mdx` | All 34 canonical Lucide glyphs, aliases, loader motion, logo variants, brand application rules | `THIRD_PARTY_NOTICES.md`; `build/`; `src/react/components/Icon.tsx` |
 | **Theme / Projects** | `src/stories/ThemeToggle.stories.tsx` | Light/dark/system theme switching and project accent overrides                                                                                                                          | `src/react/theme/`; `src/css/projects.css`               |
+| **Overview**         | `src/stories/Overview.mdx`            | Design principles, voice/tone, anti-patterns, reuse workflow                                                                                                                            | `DESIGN.md`; `SKILL.md`; `CONSUMER_GUIDE.md`             |
 
 Additional parity galleries cover Modal sizes, Drawer sides/scrim, Select labels/states, Radio states, navigation accents, the 53 Button records, and generic page-header/filter-bar composites. Penpot Badge default Tone=info maps to explicit `variant="info"`; the legacy omitted/default Badge remains neutral. Modal adds optional `size`, FormGroup adds optional `labelFor`, and IconName adds canonical Lucide names while preserving aliases. No runtime icon dependency is required.
-| **Overview**         | `src/stories/Overview.mdx`            | Design principles, voice/tone, anti-patterns, reuse workflow                                                                                                                            | `DESIGN.md`; `SKILL.md`; `CONSUMER_GUIDE.md`             |
 
 ## Quick Start
 

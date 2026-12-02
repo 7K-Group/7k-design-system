@@ -436,6 +436,9 @@
     transform: rotate(360deg);
   }
 }
+.icon-loader-circle > svg {
+  animation: spin-steps 0.8s steps(8) infinite;
+}
 
 /* ---- Glitch accent (accent-colored glitch) ---- */
 @keyframes glitch-accent {

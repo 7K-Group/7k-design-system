@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 const tokens = readFileSync(resolve(__dirname, '../src/css/tokens.css'), 'utf8');
 const themes = readFileSync(resolve(__dirname, '../src/css/themes.css'), 'utf8');
 const base = readFileSync(resolve(__dirname, '../src/css/base.css'), 'utf8');
+const animations = readFileSync(resolve(__dirname, '../src/css/animations.css'), 'utf8');
 
 function declarations(selector: string): string {
   const start = base.indexOf(selector);
@@ -51,6 +52,12 @@ describe('Penpot revn 331 foundation parity', () => {
     expect(block).toContain('font-weight: var(--weight-regular);');
     expect(block).toContain('line-height: 1.2;');
     expect(block).toContain('letter-spacing: var(--tracking-normal);');
+  });
+
+  it('wires LoaderCircle to the preserved stepped rotation', () => {
+    expect(animations).toContain('@keyframes spin-steps');
+    expect(animations).toContain('.icon-loader-circle > svg');
+    expect(animations).toContain('animation: spin-steps 0.8s steps(8) infinite;');
   });
 
   it('preserves dynamic glow, outline, and code-only fluid body behavior', () => {

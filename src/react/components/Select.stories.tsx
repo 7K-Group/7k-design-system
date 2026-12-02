@@ -17,17 +17,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function NativeSelect({ id = 'select', ...props }: { id?: string; disabled?: boolean; className?: string; autoFocus?: boolean }) {
-  return <Select id={id} defaultValue="selected" aria-label="Select option" {...props}>
+function NativeSelect({ id = 'select', labelled = false, ...props }: { id?: string; labelled?: boolean; disabled?: boolean; className?: string; autoFocus?: boolean }) {
+  return <Select id={id} defaultValue="selected" {...(labelled ? {} : { 'aria-label': 'Select option' })} {...props}>
     <option value="selected">Selected option</option>
     {options.slice(1).map((option) => <option key={option} value={option}>{option}</option>)}
   </Select>;
 }
 
 export const LabelOn: Story = {
-  render: () => <FormGroup label="Label" labelFor="labelled-select"><NativeSelect id="labelled-select" /></FormGroup>,
+  render: () => <FormGroup label="Label" labelFor="labelled-select" style={{ width: 240 }}><NativeSelect id="labelled-select" labelled /></FormGroup>,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByLabelText('Label')).toBe(canvas.getByRole('combobox'));
+  },
 };
-export const LabelOff: Story = { render: () => <NativeSelect /> };
+export const LabelOff: Story = { render: () => <div style={{ width: 240 }}><NativeSelect /></div> };
 export const States: Story = {
   render: () => <div style={{ display: 'grid', gap: 16, width: 240 }}>
     <NativeSelect id="default-select" />

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Spinner } from './Spinner';
 import { Skeleton } from './Skeleton';
 import { Avatar } from './Avatar';
@@ -62,11 +63,50 @@ export const AvatarGroup: Story = {
 };
 
 export const ProgressBars: Story = {
+  parameters: {
+    a11y: { test: 'error' },
+  },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: 320 }}>
-      <Progress value={60} />
-      <Progress value={35} variant="accent" />
-      <Progress value={80} variant="danger" />
+      <Progress value={60} aria-label="Default progress" />
+      <Progress value={35} variant="accent" aria-label="Accent progress" />
+      <Progress value={80} variant="danger" aria-label="Danger progress" />
     </div>
   ),
+  play: async ({ canvas }) => {
+    const defaultBar = canvas.getByRole('progressbar', { name: 'Default progress' });
+    const accentBar = canvas.getByRole('progressbar', { name: 'Accent progress' });
+    const dangerBar = canvas.getByRole('progressbar', { name: 'Danger progress' });
+
+    await expect(defaultBar).toHaveAttribute('aria-valuenow', '60');
+    await expect((defaultBar.firstElementChild as HTMLElement).style.width).toBe('60%');
+    await expect(accentBar).toHaveClass('progress', 'progress-accent');
+    await expect(accentBar).toHaveAttribute('aria-valuenow', '35');
+    await expect((accentBar.firstElementChild as HTMLElement).style.width).toBe('35%');
+    await expect(dangerBar).toHaveClass('progress', 'progress-danger');
+    await expect(dangerBar).toHaveAttribute('aria-valuenow', '80');
+    await expect((dangerBar.firstElementChild as HTMLElement).style.width).toBe('80%');
+  },
+};
+
+export const LabelledProgress: Story = {
+  parameters: {
+    a11y: { test: 'error' },
+  },
+  render: () => (
+    <div style={{ width: 320 }}>
+      <span id="external-progress-story-label" className="mono-label">
+        Synchronization progress
+      </span>
+      <Progress value={1} max={3} aria-labelledby="external-progress-story-label" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole('progressbar', { name: 'Synchronization progress' });
+    await expect(bar).toHaveClass('progress');
+    await expect(bar).toHaveAttribute('aria-labelledby', 'external-progress-story-label');
+    await expect(bar).toHaveAttribute('aria-valuenow', '1');
+    await expect(bar).toHaveAttribute('aria-valuemax', '3');
+    await expect(parseFloat((bar.firstElementChild as HTMLElement).style.width)).toBeCloseTo(33.333, 3);
+  },
 };

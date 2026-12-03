@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/7K-Group/7k-design-system/compare/v1.4.0...v1.5.0) (2026-12-02)
+
+
+### Features
+
+* synchronize Penpot design contracts (M1W2) ([#134](https://github.com/7K-Group/7k-design-system/issues/134)) ([ccd2910](https://github.com/7K-Group/7k-design-system/commit/ccd2910f2706da600743b722efeea81f346fc044))
+
 # [1.4.0](https://github.com/7K-Group/7k-design-system/compare/v1.3.1...v1.4.0) (2026-10-16)
 
 

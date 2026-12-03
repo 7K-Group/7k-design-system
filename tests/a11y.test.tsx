@@ -12,6 +12,7 @@ import {
   Icon,
   Input,
   Modal,
+  Progress,
   Radio,
   Select,
   Stat,
@@ -66,6 +67,13 @@ describe('Accessibility - Badge', () => {
         <Badge variant="danger">Danger</Badge>
       </>
     );
+    expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Accessibility - Progress', () => {
+  it('has no violations with aria-label', async () => {
+    const results = await testA11y(<Progress value={40} aria-label="Rollout health" />);
     expect(results).toHaveNoViolations();
   });
 });

@@ -243,6 +243,20 @@ describe('Progress', () => {
     expect(bar).toHaveAttribute('aria-label', 'Rollout health');
   });
 
+  it('names the progressbar with aria-labelledby', () => {
+    render(
+      <>
+        <span id="rollout-health-label">Rollout health</span>
+        <Progress value={1} max={3} aria-labelledby="rollout-health-label" />
+      </>
+    );
+    const bar = screen.getByRole('progressbar', { name: 'Rollout health' });
+    expect(bar).toHaveClass('progress');
+    expect(bar).toHaveAttribute('aria-labelledby', 'rollout-health-label');
+    expect(bar).toHaveAttribute('aria-valuenow', '1');
+    expect(bar).toHaveAttribute('aria-valuemax', '3');
+  });
+
   it('clamps out-of-range values', () => {
     render(<Progress value={150} />);
     expect(screen.getByRole('progressbar').firstChild).toHaveStyle({ width: '100%' });

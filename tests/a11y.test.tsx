@@ -76,6 +76,16 @@ describe('Accessibility - Progress', () => {
     const results = await testA11y(<Progress value={40} aria-label="Rollout health" />);
     expect(results).toHaveNoViolations();
   });
+
+  it('has no violations with aria-labelledby', async () => {
+    const results = await testA11y(
+      <>
+        <span id="external-progress-label">Synchronization progress</span>
+        <Progress value={1} max={3} aria-labelledby="external-progress-label" />
+      </>
+    );
+    expect(results).toHaveNoViolations();
+  });
 });
 
 describe('Accessibility - ThemeToggle', () => {

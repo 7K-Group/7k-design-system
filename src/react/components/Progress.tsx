@@ -7,6 +7,7 @@ export function Progress({
   className = '',
   style,
   'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
 }: ProgressProps) {
   const pct = Math.min(100, Math.max(0, (value / max) * 100));
   const classes = ['progress', variant ? `progress-${variant}` : '', className]
@@ -20,6 +21,7 @@ export function Progress({
       aria-valuemin={0}
       aria-valuemax={max}
       aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
       className={classes}
       style={style}
     >

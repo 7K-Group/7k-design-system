@@ -243,6 +243,7 @@ export interface ProgressProps extends BaseProps {
   max?: number;
   variant?: 'accent' | 'danger';
   'aria-label'?: string;
+  'aria-labelledby'?: string;
 }
 
 export interface StatProps extends BaseProps {

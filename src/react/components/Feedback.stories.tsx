@@ -107,6 +107,9 @@ export const LabelledProgress: Story = {
     await expect(bar).toHaveAttribute('aria-labelledby', 'external-progress-story-label');
     await expect(bar).toHaveAttribute('aria-valuenow', '1');
     await expect(bar).toHaveAttribute('aria-valuemax', '3');
-    await expect(parseFloat((bar.firstElementChild as HTMLElement).style.width)).toBeCloseTo(33.333, 3);
+    await expect(parseFloat((bar.firstElementChild as HTMLElement).style.width)).toBeCloseTo(
+      33.333,
+      3
+    );
   },
 };

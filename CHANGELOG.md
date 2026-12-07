@@ -1,3 +1,10 @@
+## [1.5.1](https://github.com/7K-Group/7k-design-system/compare/v1.5.0...v1.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* add accessible naming to Progress (aria-label / aria-labelledby) ([#135](https://github.com/7K-Group/7k-design-system/issues/135)) ([8db7ffa](https://github.com/7K-Group/7k-design-system/commit/8db7ffad36812ae1b50d1d07dbfcc1fe7415066f))
+
 # [1.5.0](https://github.com/7K-Group/7k-design-system/compare/v1.4.0...v1.5.0) (2026-12-02)
 
 

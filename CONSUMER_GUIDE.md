@@ -318,6 +318,17 @@ Mount toasts in a fixed container at the top of your app (they use `role="status
 
 Select retains its native select ref and props. `FormGroup labelFor` supplies the associated Label=on composition; use `aria-label` when the visual label is off. A closed Select renders no dropdown, while Listbox provides the styled open composition. Accent states use the existing className recipes—no additional accent props are needed.
 
+#### Progress
+
+```tsx
+<Progress value={1} max={3} variant="accent" aria-label="Rollout health" />
+
+<span id="sync-progress-label">Synchronization progress</span>
+<Progress value={1} max={3} aria-labelledby="sync-progress-label" />
+```
+
+Give every Progress instance a descriptive, contextual accessible name with either `aria-label` or an external element referenced by `aria-labelledby`. The props are optional for source compatibility; they do not change the existing values, variants, DOM, or styling. For target collections that can be empty, guard the maximum (for example, `max={Math.max(targets.length, 1)}`) so zero targets produce a 0% fill without dividing by zero.
+
 #### Data display (1.3.0)
 
 ```tsx

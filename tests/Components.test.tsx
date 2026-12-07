@@ -236,9 +236,88 @@ describe('Progress', () => {
     expect(bar.firstChild).toHaveStyle({ width: '40%' });
   });
 
+  it('names the progressbar with aria-label', () => {
+    render(<Progress value={40} aria-label="Rollout health" />);
+    const bar = screen.getByRole('progressbar', { name: 'Rollout health' });
+    expect(bar).toHaveClass('progress');
+    expect(bar).toHaveAttribute('aria-label', 'Rollout health');
+  });
+
+  it('names the progressbar with aria-labelledby', () => {
+    render(
+      <>
+        <span id="rollout-health-label">Rollout health</span>
+        <Progress value={1} max={3} aria-labelledby="rollout-health-label" />
+      </>
+    );
+    const bar = screen.getByRole('progressbar', { name: 'Rollout health' });
+    expect(bar).toHaveClass('progress');
+    expect(bar).toHaveAttribute('aria-labelledby', 'rollout-health-label');
+    expect(bar).toHaveAttribute('aria-valuenow', '1');
+    expect(bar).toHaveAttribute('aria-valuemax', '3');
+  });
+
   it('clamps out-of-range values', () => {
     render(<Progress value={150} />);
     expect(screen.getByRole('progressbar').firstChild).toHaveStyle({ width: '100%' });
+  });
+
+  it('preserves custom max and lower clamping', () => {
+    const { rerender } = render(<Progress value={2} max={4} aria-label="Sync progress" />);
+    let bar = screen.getByRole('progressbar', { name: 'Sync progress' });
+    expect(bar).toHaveAttribute('aria-valuenow', '2');
+    expect(bar).toHaveAttribute('aria-valuemin', '0');
+    expect(bar).toHaveAttribute('aria-valuemax', '4');
+    expect(bar.firstChild).toHaveStyle({ width: '50%' });
+
+    rerender(<Progress value={-1} max={4} aria-label="Sync progress" />);
+    bar = screen.getByRole('progressbar', { name: 'Sync progress' });
+    expect(bar).toHaveAttribute('aria-valuenow', '-1');
+    expect(bar).toHaveAttribute('aria-valuemax', '4');
+    expect(bar.firstChild).toHaveStyle({ width: '0%' });
+  });
+
+  it('preserves variants, composition, and zero-target behavior', () => {
+    const targets: unknown[] = [];
+    const { rerender } = render(
+      <Progress
+        value={0}
+        max={Math.max(targets.length, 1)}
+        variant="accent"
+        className="consumer-progress"
+        style={{ marginTop: 4 }}
+        aria-label="Empty rollout health"
+      >
+        Legacy child
+      </Progress>
+    );
+    let bar = screen.getByRole('progressbar', { name: 'Empty rollout health' });
+    expect(bar).toHaveClass('progress', 'progress-accent', 'consumer-progress');
+    expect(bar).toHaveStyle({ marginTop: '4px' });
+    expect(bar).toHaveAttribute('aria-valuenow', '0');
+    expect(bar).toHaveAttribute('aria-valuemax', '1');
+    expect(bar.childElementCount).toBe(1);
+    expect(bar).not.toHaveTextContent('Legacy child');
+    expect(bar.firstElementChild).toHaveClass('progress-bar');
+    expect(bar.firstElementChild).toHaveStyle({ width: '0%' });
+    expect((bar.firstElementChild as HTMLElement).style.width).toMatch(/^\d+(\.\d+)?%$/);
+
+    rerender(
+      <Progress
+        value={2}
+        max={4}
+        variant="danger"
+        className="consumer-progress"
+        style={{ marginTop: 4 }}
+        aria-label="Empty rollout health"
+      >
+        Legacy child
+      </Progress>
+    );
+    bar = screen.getByRole('progressbar', { name: 'Empty rollout health' });
+    expect(bar).toHaveClass('progress', 'progress-danger', 'consumer-progress');
+    expect(bar.childElementCount).toBe(1);
+    expect(bar.firstChild).toHaveStyle({ width: '50%' });
   });
 });
 

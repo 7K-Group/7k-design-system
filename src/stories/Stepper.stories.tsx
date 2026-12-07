@@ -46,7 +46,7 @@ function StepperExample({
               {label}
             </li>
             {connectors && index < labels.length - 1 ? (
-              <li className="step-line" aria-hidden="true" />
+              <li className="step-line" aria-hidden="true" style={{ display: 'block' }} />
             ) : null}
           </Fragment>
         ))}

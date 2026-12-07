@@ -726,7 +726,7 @@ All variants use standard CSS transitions for interaction states:
 | `.pagination`      | Inline page button group                        |
 | `.page-btn`        | 32px square, invert on active                   |
 | `.breadcrumb`      | Mono slash-separated trail                      |
-| `.stepper`         | Numbered step indicator with connecting line    |
+| `.stepper`         | Numbered step indicator; inactive label/counter text uses `--text-secondary` for WCAG AA |
 
 ### 6d. Data display
 

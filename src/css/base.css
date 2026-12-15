@@ -25,7 +25,7 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-display);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 1.2;
   letter-spacing: -0.04em;
   color: var(--text-primary);
 }
@@ -34,8 +34,8 @@ h1,
   font-family: var(--font-sans);
   font-size: var(--text-h1);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tighter);
   color: var(--text-primary);
 }
 h2,
@@ -43,8 +43,8 @@ h2,
   font-family: var(--font-sans);
   font-size: var(--text-h2);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tighter);
   color: var(--text-primary);
 }
 h3,
@@ -53,7 +53,7 @@ h3,
   font-size: var(--text-h3);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
 }
 h4,
@@ -61,40 +61,40 @@ h4,
   font-family: var(--font-sans);
   font-size: var(--text-h4);
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tight);
   color: var(--text-primary);
 }
 .body-lg {
   font-family: var(--font-sans);
   font-size: var(--text-body-lg);
   font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-normal);
   color: var(--text-secondary);
 }
 .body {
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-normal);
   color: var(--text-secondary);
 }
 .body-sm {
   font-family: var(--font-sans);
   font-size: var(--text-body-sm);
   font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-normal);
   color: var(--text-tertiary);
 }
 .caption {
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-wide);
   color: var(--text-secondary);
 }
 .mono-label {
@@ -102,7 +102,7 @@ h4,
   font-size: var(--text-mono-label);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -110,8 +110,16 @@ h4,
   font-family: var(--font-mono);
   font-size: var(--text-mono-body);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-normal);
   color: var(--text-primary);
+}
+.pixel-display {
+  font-family: var(--font-pixel);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-regular);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-normal);
 }
 .mono {
   font-family: var(--font-mono);

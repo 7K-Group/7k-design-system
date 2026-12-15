@@ -1,6 +1,6 @@
 ---
 name: 7k-design-system
-description: Dark-first, neon-accented design system for multi-project tech company 7K. Three-font system (Geist sans + Geist Mono + Geist Pixel 5 geometric variants), #FF0FF major neon + cyan secondary (thematic per project), Tokyo neon atmosphere with high-contrast texture punctuation. Background textures on components, surface & callout utilities, isometric geometry animations, 40+ components, 20+ animation keyframes. React TypeScript UI kit (Button, Input, Badge, Card, Modal, Drawer, Toast, Tooltip, Alert, Tabs, Nav, Checkbox, Radio, Toggle, Select, Textarea, ThemeToggle, ThemeProvider, ProjectProvider, useTheme, useProject). Production-ready npm package with Vite + PostCSS build, Vitest test suite, Storybook documentation.
+description: Dark-first, neon-accented design system for multi-project tech company 7K. Three-font system (Geist sans + Geist Mono + Geist Pixel 5 geometric variants), #FF0FF major neon + cyan secondary (thematic per project), Tokyo neon atmosphere with high-contrast texture punctuation. Background textures on components, surface & callout utilities, isometric geometry animations, 40+ components, 20+ animation keyframes. React TypeScript UI kit (Button, Input, Badge, Card, Modal, Drawer, Toast, Tooltip, Alert, Tabs, Nav, Checkbox, Radio, Toggle, Select, Textarea, Tag, Banner, Range, ColorSwatch, FormGroup, InputGroup, ButtonGroup, ButtonSplit, ThemeToggle, ThemeProvider, ProjectProvider, useTheme, useProject). Production-ready npm package with Vite + PostCSS build, Vitest test suite, Storybook documentation.
 user-invocable: true
 ---
 
@@ -17,7 +17,7 @@ This package is organized as a Claude Design-style reusable skill. Each file bel
 | `src/css/tokens.css`     | All design tokens: 11-step color ramps, semantic role mapping, typography, spacing, motion, layout                                                                                                                  | Single source of truth for all token values                                |
 | `src/css/components.css` | 40+ component classes + modern neon button system + textured component variants                                                                                                                               | Zero radius, 2px borders, invert hover, accent modifiers, texture overlays |
 | `src/css/callouts.css`   | Surface & callout system — outlined surfaces, gutters, motion lines, callouts, screentone overlays                                                                                                                  | High-contrast layout primitives                                            |
-| `src/react/`             | TypeScript React UI kit — Button, Input, Badge, Card, Modal, Drawer, Toast, Tooltip, Alert, Tabs, Nav, Checkbox, Radio, Toggle, Select, Textarea, ThemeToggle, ThemeProvider, ProjectProvider, useTheme, useProject | Thin wrappers over CSS classes with ref forwarding and ARIA attributes     |
+| `src/react/`             | TypeScript React UI kit — Button, Input, Badge, Card, Modal, Drawer, Toast, Tooltip, Alert, Tabs, Nav, Checkbox, Radio, Toggle, Select, Textarea, Tag, Banner, Range, ColorSwatch, FormGroup, InputGroup, ButtonGroup, ButtonSplit, ThemeToggle, ThemeProvider, ProjectProvider, useTheme, useProject | Thin wrappers over CSS classes with ref forwarding and ARIA attributes     |
 | `src/stories/`           | Storybook documentation — Overview, Tokens, Components, Textures                                                                                                                                                    | MDX + CSF stories for interactive documentation                            |
 
 ## Source context
@@ -279,3 +279,16 @@ import logo from '7k-design-system/build/logos/logo-7k.svg';
 import logoLight from '7k-design-system/build/logos/logo-7k-light.svg';
 import icon from '7k-design-system/build/icons/icon.svg';
 ```
+
+## Penpot revn 331 parity contracts
+
+- Dark `--text-placeholder` is `--neutral-300`; light remains `--neutral-400`. `--text-display` is `clamp(48px, 8vw, 96px)`.
+- Use `.pixel-display` for the registered Geist Pixel 400 / 48px / 1.2 typography asset. The other mapped heading/body utilities use the full tracking and line-height pairs in `DESIGN.md`.
+- Penpot Badge default Tone=info is `<Badge variant="info">`. Keep omitted/`default` Badges neutral for compatibility.
+- Modal supports optional `size="sm" | "md" | "lg"` (default `md`) with 360/424/560px widths and viewport caps. Modal/Drawer share a 60% black scrim; Drawer is 320px wide. No standalone Scrim export is needed.
+- Keep Select native. Use `<FormGroup label="…" labelFor="field-id"><Select id="field-id" /></FormGroup>` for Label=on and `aria-label` for Label=off. The shell supplies secondary text and a 24px ChevronDown; Listbox covers the open state.
+- Use `className` for `checkbox-accent`, `radio-accent`, `toggle-accent`, `avatar-accent`, `avatar-group`, `nav-item-accent`, and `tab-accent`. Do not invent parallel accent props.
+- Radio is circular and 16px; circle-only usage omits `label` and supplies `aria-label`. Preserve native focus behavior.
+- `IconName` includes all 34 canonical Lucide names. Legacy `icon`, `close`, `success`, `danger`, and `warning` aliases remain. Geometry and notices come from `lucide-static@1.85.0` without a runtime dependency; `loader-circle` uses `spin-steps`.
+- Generic `.page-header*` and `.filter-bar*` classes are CSS-only composition. Do not add route, tenant, search-param, sticky-offset, or data-fetching behavior to DS.
+- Preserve all code-only effects, textures, aliases, motion tokens, ambient keyframes, and reduced-motion rules. Static Penpot artwork is not a deletion instruction.

@@ -14,7 +14,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'accent', 'success', 'warning', 'danger', 'info', 'neutral'],
+      options: ['default', 'accent', 'success', 'warning', 'danger', 'info', 'neutral', 'inverted'],
       description: 'Visual style of the badge',
       table: {
         type: { summary: 'BadgeVariant' },
@@ -34,8 +34,22 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    children: 'Badge',
+    children: 'Legacy neutral default',
     variant: 'default',
+  },
+};
+
+export const PenpotDefault: Story = {
+  args: {
+    children: 'Penpot info default',
+    variant: 'info',
+  },
+};
+
+export const Inverted: Story = {
+  args: {
+    children: 'Inverted',
+    variant: 'inverted',
   },
 };
 
@@ -77,6 +91,7 @@ export const AllVariants: Story = {
       <Badge variant="danger">Danger</Badge>
       <Badge variant="info">Info</Badge>
       <Badge variant="neutral">Neutral</Badge>
+      <Badge variant="inverted">Inverted</Badge>
     </div>
   ),
 };

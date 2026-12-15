@@ -30,6 +30,15 @@ import {
   Progress,
   Listbox,
   Icon,
+  Button,
+  Tag,
+  Banner,
+  Range,
+  ColorSwatch,
+  FormGroup,
+  InputGroup,
+  ButtonGroup,
+  ButtonSplit,
 } from '../src/react';
 
 describe('Card', () => {
@@ -227,9 +236,88 @@ describe('Progress', () => {
     expect(bar.firstChild).toHaveStyle({ width: '40%' });
   });
 
+  it('names the progressbar with aria-label', () => {
+    render(<Progress value={40} aria-label="Rollout health" />);
+    const bar = screen.getByRole('progressbar', { name: 'Rollout health' });
+    expect(bar).toHaveClass('progress');
+    expect(bar).toHaveAttribute('aria-label', 'Rollout health');
+  });
+
+  it('names the progressbar with aria-labelledby', () => {
+    render(
+      <>
+        <span id="rollout-health-label">Rollout health</span>
+        <Progress value={1} max={3} aria-labelledby="rollout-health-label" />
+      </>
+    );
+    const bar = screen.getByRole('progressbar', { name: 'Rollout health' });
+    expect(bar).toHaveClass('progress');
+    expect(bar).toHaveAttribute('aria-labelledby', 'rollout-health-label');
+    expect(bar).toHaveAttribute('aria-valuenow', '1');
+    expect(bar).toHaveAttribute('aria-valuemax', '3');
+  });
+
   it('clamps out-of-range values', () => {
     render(<Progress value={150} />);
     expect(screen.getByRole('progressbar').firstChild).toHaveStyle({ width: '100%' });
+  });
+
+  it('preserves custom max and lower clamping', () => {
+    const { rerender } = render(<Progress value={2} max={4} aria-label="Sync progress" />);
+    let bar = screen.getByRole('progressbar', { name: 'Sync progress' });
+    expect(bar).toHaveAttribute('aria-valuenow', '2');
+    expect(bar).toHaveAttribute('aria-valuemin', '0');
+    expect(bar).toHaveAttribute('aria-valuemax', '4');
+    expect(bar.firstChild).toHaveStyle({ width: '50%' });
+
+    rerender(<Progress value={-1} max={4} aria-label="Sync progress" />);
+    bar = screen.getByRole('progressbar', { name: 'Sync progress' });
+    expect(bar).toHaveAttribute('aria-valuenow', '-1');
+    expect(bar).toHaveAttribute('aria-valuemax', '4');
+    expect(bar.firstChild).toHaveStyle({ width: '0%' });
+  });
+
+  it('preserves variants, composition, and zero-target behavior', () => {
+    const targets: unknown[] = [];
+    const { rerender } = render(
+      <Progress
+        value={0}
+        max={Math.max(targets.length, 1)}
+        variant="accent"
+        className="consumer-progress"
+        style={{ marginTop: 4 }}
+        aria-label="Empty rollout health"
+      >
+        Legacy child
+      </Progress>
+    );
+    let bar = screen.getByRole('progressbar', { name: 'Empty rollout health' });
+    expect(bar).toHaveClass('progress', 'progress-accent', 'consumer-progress');
+    expect(bar).toHaveStyle({ marginTop: '4px' });
+    expect(bar).toHaveAttribute('aria-valuenow', '0');
+    expect(bar).toHaveAttribute('aria-valuemax', '1');
+    expect(bar.childElementCount).toBe(1);
+    expect(bar).not.toHaveTextContent('Legacy child');
+    expect(bar.firstElementChild).toHaveClass('progress-bar');
+    expect(bar.firstElementChild).toHaveStyle({ width: '0%' });
+    expect((bar.firstElementChild as HTMLElement).style.width).toMatch(/^\d+(\.\d+)?%$/);
+
+    rerender(
+      <Progress
+        value={2}
+        max={4}
+        variant="danger"
+        className="consumer-progress"
+        style={{ marginTop: 4 }}
+        aria-label="Empty rollout health"
+      >
+        Legacy child
+      </Progress>
+    );
+    bar = screen.getByRole('progressbar', { name: 'Empty rollout health' });
+    expect(bar).toHaveClass('progress', 'progress-danger', 'consumer-progress');
+    expect(bar.childElementCount).toBe(1);
+    expect(bar.firstChild).toHaveStyle({ width: '50%' });
   });
 });
 
@@ -242,6 +330,137 @@ describe('Icon', () => {
   it('returns null for unknown icon', () => {
     const { container } = render(<Icon name={'unknown' as never} />);
     expect(container.firstChild).toBeNull();
+  });
+});
+
+describe('Button & Badge Penpot parity axes', () => {
+  it('renders icon button sizes', () => {
+    const { rerender, container } = render(<Button size="icon" aria-label="Close" />);
+    expect(container.querySelector('button')).toHaveClass('btn-icon');
+    rerender(<Button size="icon-lg" aria-label="Close" />);
+    expect(container.querySelector('button')).toHaveClass('btn-lg-icon');
+  });
+
+  it('renders texture variants', () => {
+    const { container } = render(<Button texture="scanline">Scanline</Button>);
+    expect(container.querySelector('button')).toHaveClass('btn-scanline');
+  });
+});
+
+describe('Tag', () => {
+  it('renders solid variant by default', () => {
+    render(<Tag>Label</Tag>);
+    expect(screen.getByText('Label')).toHaveClass('tag');
+  });
+
+  it('applies outlined and inverted styles', () => {
+    const { rerender } = render(<Tag variant="outlined">Outlined</Tag>);
+    expect(screen.getByText('Outlined')).toHaveClass('tag-outlined');
+    rerender(<Tag variant="inverted">Inverted</Tag>);
+    expect(screen.getByText('Inverted')).toHaveClass('tag-inverted');
+  });
+});
+
+describe('Banner', () => {
+  it('renders tone classes', () => {
+    const { rerender } = render(<Banner tone="danger">Delete failed</Banner>);
+    expect(screen.getByText('Delete failed').closest('div')).toHaveClass('banner-error');
+    rerender(<Banner tone="success">Copied</Banner>);
+    expect(screen.getByText('Copied').closest('div')).toHaveClass('banner-success');
+  });
+
+  it('renders a count indicator', () => {
+    render(<Banner count={3}>Synced</Banner>);
+    expect(screen.getByText('3')).toHaveClass('banner-count');
+  });
+
+  it('calls onDismiss', () => {
+    const onDismiss = vi.fn();
+    render(<Banner onDismiss={onDismiss}>Message</Banner>);
+    fireEvent.click(screen.getByLabelText('Dismiss banner'));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Range', () => {
+  it('renders a range input', () => {
+    render(<Range min={0} max={10} defaultValue={5} />);
+    expect(screen.getByRole('slider')).toHaveClass('range');
+  });
+});
+
+describe('ColorSwatch', () => {
+  it('renders a colored button', () => {
+    render(<ColorSwatch color="#ff00ff" aria-label="Magenta" />);
+    const swatch = screen.getByRole('button', { name: 'Magenta' });
+    expect(swatch).toHaveClass('color-swatch');
+    expect(swatch.style.background).toMatch(/ff00ff|255, 0, 255/);
+  });
+
+  it('applies selected state', () => {
+    const onClick = vi.fn();
+    render(<ColorSwatch color="#00ffff" selected onClick={onClick} />);
+    const swatch = screen.getByRole('button');
+    expect(swatch).toHaveClass('selected');
+    fireEvent.click(swatch);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('FormGroup', () => {
+  it('renders label and error', () => {
+    render(
+      <FormGroup label="Email" error="Invalid address">
+        <input />
+      </FormGroup>
+    );
+    expect(screen.getByText('Email')).toHaveClass('form-label');
+    expect(screen.getByText('Invalid address')).toHaveClass('field-error');
+  });
+});
+
+describe('InputGroup', () => {
+  it('renders a prefix addon', () => {
+    render(
+      <InputGroup addon="https://">
+        <input />
+      </InputGroup>
+    );
+    expect(screen.getByText('https://')).toHaveClass('input-addon');
+    expect(document.querySelector('.input-group')).toBeInTheDocument();
+  });
+
+  it('renders a suffix addon', () => {
+    render(
+      <InputGroup addon=".com" addonPosition="suffix">
+        <input />
+      </InputGroup>
+    );
+    expect(screen.getByText('.com')).toHaveClass('input-addon');
+  });
+});
+
+describe('ButtonGroup', () => {
+  it('groups children with group role', () => {
+    render(
+      <ButtonGroup>
+        <button className="btn">Undo</button>
+        <button className="btn">Redo</button>
+      </ButtonGroup>
+    );
+    expect(screen.getByRole('group')).toHaveClass('btn-group');
+  });
+});
+
+describe('ButtonSplit', () => {
+  it('renders split button container', () => {
+    render(
+      <ButtonSplit>
+        <button className="btn">Install</button>
+        <button className="btn" aria-label="More options" />
+      </ButtonSplit>
+    );
+    expect(screen.getByRole('group')).toHaveClass('btn-split');
   });
 });
 

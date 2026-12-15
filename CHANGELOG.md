@@ -1,3 +1,31 @@
+## [1.5.2](https://github.com/7K-Group/7k-design-system/compare/v1.5.1...v1.5.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* improve inactive Stepper contrast ([#136](https://github.com/7K-Group/7k-design-system/issues/136)) ([aaee36b](https://github.com/7K-Group/7k-design-system/commit/aaee36b34a1fa565a59f076ce3926ccc0afcb32f))
+
+## [1.5.1](https://github.com/7K-Group/7k-design-system/compare/v1.5.0...v1.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* add accessible naming to Progress (aria-label / aria-labelledby) ([#135](https://github.com/7K-Group/7k-design-system/issues/135)) ([8db7ffa](https://github.com/7K-Group/7k-design-system/commit/8db7ffad36812ae1b50d1d07dbfcc1fe7415066f))
+
+# [1.5.0](https://github.com/7K-Group/7k-design-system/compare/v1.4.0...v1.5.0) (2026-12-02)
+
+
+### Features
+
+* synchronize Penpot design contracts (M1W2) ([#134](https://github.com/7K-Group/7k-design-system/issues/134)) ([ccd2910](https://github.com/7K-Group/7k-design-system/commit/ccd2910f2706da600743b722efeea81f346fc044))
+
+# [1.4.0](https://github.com/7K-Group/7k-design-system/compare/v1.3.1...v1.4.0) (2026-10-16)
+
+
+### Features
+
+* **react:** Tag, Banner, Range, ColorSwatch, Form, ButtonGroup components ([#69](https://github.com/7K-Group/7k-design-system/issues/69)) ([bd31aac](https://github.com/7K-Group/7k-design-system/commit/bd31aac80c715f48d825d1f02ca998632f389ab0))
+
 ## [1.3.1](https://github.com/7K-Group/7k-design-system/compare/v1.3.0...v1.3.1) (2026-10-13)
 
 

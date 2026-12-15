@@ -85,8 +85,9 @@ All values are stored as CSS custom properties in `src/css/tokens.css` and publi
     colors={{
       'text-primary': '#FAFAFB',
       'text-secondary': '#B0B0B8',
-      'text-tertiary': '#6B6B72',
-      'text-disabled': '#3A3A42',
+      'text-tertiary': '#82828A',
+      'text-placeholder': '#B0B0B8',
+      'text-disabled': '#50505A',
       'text-inverse': '#000000',
     }}
   />
@@ -117,7 +118,7 @@ All values are stored as CSS custom properties in `src/css/tokens.css` and publi
 
 | Token               | Value                     | Usage               |
 | ------------------- | ------------------------- | ------------------- |
-| `--text-display`    | `clamp(48px, 8vw, 160px)` | Hero headlines      |
+| `--text-display`    | `clamp(48px, 8vw, 96px)`  | Hero headlines      |
 | `--text-h1`         | `4rem`                    | Page titles         |
 | `--text-h2`         | `3rem`                    | Section headings    |
 | `--text-h3`         | `2rem`                    | Subsection headings |
@@ -128,6 +129,10 @@ All values are stored as CSS custom properties in `src/css/tokens.css` and publi
 | `--text-caption`    | `0.75rem`                 | Captions            |
 | `--text-mono-label` | `0.6875rem`               | Mono labels         |
 | `--text-mono-body`  | `0.8125rem`               | Mono body           |
+
+<div className="pixel-display">7K PIXEL DISPLAY</div>
+
+The registered `text/pixel-display` asset maps to `.pixel-display`: Geist Pixel 400, 48px, line-height 1.2, and normal tracking.
 
 ### Font Families
 

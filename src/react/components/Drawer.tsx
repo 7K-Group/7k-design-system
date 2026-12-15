@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useRef } from 'react';
 import type { DrawerProps } from '../types';
+import { lockBodyScroll } from './overlay-scroll-lock';
 
 const textureClassMap: Record<string, string> = {
   halftone: 'drawer-halftone',
@@ -25,30 +26,29 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
   ) => {
     const drawerRef = useRef<HTMLDivElement | null>(null);
     const previousActiveElement = useRef<Element | null>(null);
+    const onCloseRef = useRef(onClose);
+    onCloseRef.current = onClose;
 
     useEffect(() => {
-      if (open) {
-        previousActiveElement.current = document.activeElement;
-        drawerRef.current?.focus();
-        document.body.style.overflow = 'hidden';
+      if (!open) return;
 
-        const handleKeyDown = (event: KeyboardEvent) => {
-          if (event.key === 'Escape') {
-            event.stopPropagation();
-            onClose?.();
-          }
-        };
-        document.addEventListener('keydown', handleKeyDown);
-        return () => {
-          document.removeEventListener('keydown', handleKeyDown);
-          document.body.style.overflow = '';
-          (previousActiveElement.current as HTMLElement)?.focus();
-        };
-      }
-      return () => {
-        document.body.style.overflow = '';
+      previousActiveElement.current = document.activeElement;
+      const unlockBodyScroll = lockBodyScroll();
+      drawerRef.current?.focus();
+
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          onCloseRef.current?.();
+        }
       };
-    }, [open, onClose]);
+      document.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.removeEventListener('keydown', handleKeyDown);
+        unlockBodyScroll();
+        (previousActiveElement.current as HTMLElement)?.focus();
+      };
+    }, [open]);
 
     if (!open) return null;
 
@@ -70,7 +70,6 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
           inset: 0,
           display: 'flex',
           justifyContent: side === 'left' ? 'flex-start' : 'flex-end',
-          background: 'rgba(0,0,0,0.7)',
           zIndex: 'var(--z-modal)',
         }}
       >

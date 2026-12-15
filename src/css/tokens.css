@@ -131,18 +131,18 @@
   /* stylelint-enable color-no-hex */
 
   /* ---- Texture color tokens (theme-aware: white in dark, black in light) ---- */
-  --texture-02: rgba(255, 255, 255, 0.02);
-  --texture-03: rgba(255, 255, 255, 0.03);
-  --texture-04: rgba(255, 255, 255, 0.04);
-  --texture-05: rgba(255, 255, 255, 0.05);
-  --texture-06: rgba(255, 255, 255, 0.06);
-  --texture-07: rgba(255, 255, 255, 0.07);
-  --texture-08: rgba(255, 255, 255, 0.08);
-  --texture-09: rgba(255, 255, 255, 0.09);
-  --texture-13: rgba(255, 255, 255, 0.13);
-  --texture-19: rgba(255, 255, 255, 0.19);
-  --texture-38: rgba(255, 255, 255, 0.38);
-  --texture-50: rgba(255, 255, 255, 0.5);
+  --texture-02: rgb(255, 255, 255, 0.02);
+  --texture-03: rgb(255, 255, 255, 0.03);
+  --texture-04: rgb(255, 255, 255, 0.04);
+  --texture-05: rgb(255, 255, 255, 0.05);
+  --texture-06: rgb(255, 255, 255, 0.06);
+  --texture-07: rgb(255, 255, 255, 0.07);
+  --texture-08: rgb(255, 255, 255, 0.08);
+  --texture-09: rgb(255, 255, 255, 0.09);
+  --texture-13: rgb(255, 255, 255, 0.13);
+  --texture-19: rgb(255, 255, 255, 0.19);
+  --texture-38: rgb(255, 255, 255, 0.38);
+  --texture-50: rgb(255, 255, 255, 0.5);
   /* stylelint-disable color-no-hex -- high-contrast texture solid alias */
   --texture-solid: #fff;
   --icon-blob: var(--color-paper); /* project icon blobs: paper on dark, ink on light */
@@ -173,20 +173,20 @@
   --bg-raised: var(--neutral-900); /* inputs, popovers */
   --bg-overlay: var(--neutral-800); /* hover surfaces */
   --bg-pressed: var(--neutral-700); /* active/pressed */
-  --bg-translucent: rgba(255, 255, 255, 0.04);
+  --bg-translucent: rgb(255, 255, 255, 0.04);
 
   /* ---- TEXT ---- */
   --text-primary: var(--neutral-50); /* headlines, body */
   --text-secondary: var(--neutral-300); /* lede, card body */
   --text-tertiary: var(--neutral-400); /* captions, mono labels (WCAG AA on dark surfaces) */
-  --text-placeholder: var(--neutral-500); /* form hints (exempt: placeholder) */
+  --text-placeholder: var(--neutral-300); /* form hints (AA on bg.raised) */
   --text-disabled: var(--neutral-600); /* truly inactive (WCAG-exempt, kept discernible) */
   --text-inverse: var(--neutral-void); /* on light surfaces */
 
   /* ---- BORDERS ---- */
-  --border-subtle: rgba(255, 255, 255, 0.06); /* internal dividers */
-  --border-default: rgba(255, 255, 255, 0.1); /* cards, inputs */
-  --border-strong: rgba(255, 255, 255, 0.18); /* hover emphasis */
+  --border-subtle: rgb(255, 255, 255, 0.06); /* internal dividers */
+  --border-default: rgb(255, 255, 255, 0.1); /* cards, inputs */
+  --border-strong: rgb(255, 255, 255, 0.18); /* hover emphasis */
   --border-focus: var(--magenta-500); /* form focus rings */
   --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--border-focus);
   --focus-ring-secondary: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--brand-secondary);
@@ -229,7 +229,7 @@
   --font-pixel: 'Geist Pixel', monospace;
 
   /* Type scale — new spec: Geist sans for text, Geist Mono for labels/code, Geist Pixel for ornamental */
-  --text-display: clamp(48px, 8vw, 160px); /* Geist, 900 weight, -0.04em */
+  --text-display: clamp(48px, 8vw, 96px); /* Geist, 900 weight, -0.04em */
   --text-body-fluid: clamp(0.9375rem, 0.875rem + 0.2vw, 1rem); /* 15-16px fluid body */
   --text-7xl: 7.5rem; /* 120px — legacy */
   --text-6xl: 5.5rem; /* 88px — legacy */
@@ -310,12 +310,12 @@
   --radius-full: 9999px;
 
   /* ---- ELEVATION (subtle, used sparingly on dark) ---- */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 1px 2px rgb(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgb(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px rgb(0, 0, 0, 0.6);
+  --shadow-xl: 0 24px 64px rgb(0, 0, 0, 0.7);
   --shadow-glow: 0 0 0 1px var(--brand-primary), 0 0 24px var(--brand-primary-glow);
-  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-inset: inset 0 1px 0 rgb(255, 255, 255, 0.04);
 
   /* ---- MOTION ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

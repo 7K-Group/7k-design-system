@@ -13,7 +13,6 @@ module.exports = {
     'declaration-block-no-duplicate-properties': true,
     'no-duplicate-selectors': true,
     'selector-class-pattern': null,
-    'declaration-block-single-line-max-declarations': null,
     'rule-empty-line-before': null,
     'keyframes-name-pattern': null,
     'keyframe-block-no-duplicate-selectors': null,

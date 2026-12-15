@@ -210,3 +210,25 @@ export const FormControls: Story = {
     </div>
   ),
 };
+
+export const AccentSelectionControls: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16 }}>
+      <label className="checkbox checkbox-accent checked">
+        <input type="checkbox" className="sr-only" checked readOnly />
+        <span className="checkbox-box" aria-hidden="true" />
+        <span className="checkbox-text">Checkbox accent</span>
+      </label>
+      <label className="radio radio-accent selected">
+        <input type="radio" name="accent-radio-story" className="sr-only" checked readOnly />
+        <span className="radio-circle" aria-hidden="true" />
+        <span className="radio-text">Radio accent</span>
+      </label>
+      <label className="toggle toggle-accent on">
+        <input type="checkbox" role="switch" className="sr-only" checked readOnly />
+        <span className="toggle-track" aria-hidden="true"><span className="toggle-thumb" /></span>
+        <span className="toggle-text">Toggle accent</span>
+      </label>
+    </div>
+  ),
+};

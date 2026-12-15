@@ -21,7 +21,7 @@
     --bg-raised: var(--neutral-200);
     --bg-overlay: var(--neutral-300);
     --bg-pressed: var(--neutral-400);
-    --bg-translucent: rgba(0, 0, 0, 0.04);
+    --bg-translucent: rgb(0, 0, 0, 0.04);
 
     /* ---- TEXT ---- */
     --text-primary: var(--neutral-900);
@@ -32,9 +32,9 @@
     --text-inverse: var(--neutral-50);
 
     /* ---- BORDERS ---- */
-    --border-subtle: rgba(0, 0, 0, 0.06);
-    --border-default: rgba(0, 0, 0, 0.1);
-    --border-strong: rgba(0, 0, 0, 0.18);
+    --border-subtle: rgb(0, 0, 0, 0.06);
+    --border-default: rgb(0, 0, 0, 0.1);
+    --border-strong: rgb(0, 0, 0, 0.18);
     --border-focus: var(--magenta-500);
     --border-brand: var(--magenta-500);
 
@@ -70,28 +70,28 @@
     --icon-blob: var(--color-ink);
 
     /* ---- ELEVATION ---- */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
-    --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.15);
+    --shadow-sm: 0 1px 2px rgb(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgb(0, 0, 0, 0.1);
+    --shadow-lg: 0 12px 32px rgb(0, 0, 0, 0.12);
+    --shadow-xl: 0 24px 64px rgb(0, 0, 0, 0.15);
     --shadow-glow:
       0 0 0 1px var(--brand-primary),
       0 0 20px color-mix(in srgb, var(--magenta-500) 20%, transparent);
-    --shadow-inset: inset 0 1px 0 rgba(0, 0, 0, 0.06);
+    --shadow-inset: inset 0 1px 0 rgb(0, 0, 0, 0.06);
 
     /* ---- Texture colors (black on light background) ---- */
-    --texture-02: rgba(0, 0, 0, 0.02);
-    --texture-03: rgba(0, 0, 0, 0.03);
-    --texture-04: rgba(0, 0, 0, 0.04);
-    --texture-05: rgba(0, 0, 0, 0.05);
-    --texture-06: rgba(0, 0, 0, 0.06);
-    --texture-07: rgba(0, 0, 0, 0.07);
-    --texture-08: rgba(0, 0, 0, 0.08);
-    --texture-09: rgba(0, 0, 0, 0.09);
-    --texture-13: rgba(0, 0, 0, 0.13);
-    --texture-19: rgba(0, 0, 0, 0.19);
-    --texture-38: rgba(0, 0, 0, 0.38);
-    --texture-50: rgba(0, 0, 0, 0.5);
+    --texture-02: rgb(0, 0, 0, 0.02);
+    --texture-03: rgb(0, 0, 0, 0.03);
+    --texture-04: rgb(0, 0, 0, 0.04);
+    --texture-05: rgb(0, 0, 0, 0.05);
+    --texture-06: rgb(0, 0, 0, 0.06);
+    --texture-07: rgb(0, 0, 0, 0.07);
+    --texture-08: rgb(0, 0, 0, 0.08);
+    --texture-09: rgb(0, 0, 0, 0.09);
+    --texture-13: rgb(0, 0, 0, 0.13);
+    --texture-19: rgb(0, 0, 0, 0.19);
+    --texture-38: rgb(0, 0, 0, 0.38);
+    --texture-50: rgb(0, 0, 0, 0.5);
     --texture-solid: var(--color-ink);
     --texture-noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='black' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   }
@@ -116,16 +116,16 @@ html[data-theme='light'] {
   --bg-raised: var(--neutral-200);
   --bg-overlay: var(--neutral-300);
   --bg-pressed: var(--neutral-400);
-  --bg-translucent: rgba(0, 0, 0, 0.04);
+  --bg-translucent: rgb(0, 0, 0, 0.04);
   --text-primary: var(--neutral-900);
   --text-secondary: var(--neutral-500);
   --text-tertiary: var(--neutral-400);
   --text-placeholder: var(--neutral-400);
   --text-disabled: var(--neutral-300);
   --text-inverse: var(--neutral-50);
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-default: rgba(0, 0, 0, 0.1);
-  --border-strong: rgba(0, 0, 0, 0.18);
+  --border-subtle: rgb(0, 0, 0, 0.06);
+  --border-default: rgb(0, 0, 0, 0.1);
+  --border-strong: rgb(0, 0, 0, 0.18);
   --border-focus: var(--magenta-500);
   --border-brand: var(--magenta-500);
   --status-success: var(--success-500);
@@ -153,25 +153,25 @@ html[data-theme='light'] {
   --accent-7kminato: var(--cyan-600);
   --accent-inari: var(--inari-600);
   --icon-blob: var(--color-ink);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
-  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.15);
+  --shadow-sm: 0 1px 2px rgb(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgb(0, 0, 0, 0.1);
+  --shadow-lg: 0 12px 32px rgb(0, 0, 0, 0.12);
+  --shadow-xl: 0 24px 64px rgb(0, 0, 0, 0.15);
   --shadow-glow:
     0 0 0 1px var(--brand-primary), 0 0 20px color-mix(in srgb, var(--magenta-500) 20%, transparent);
-  --shadow-inset: inset 0 1px 0 rgba(0, 0, 0, 0.06);
-  --texture-02: rgba(0, 0, 0, 0.02);
-  --texture-03: rgba(0, 0, 0, 0.03);
-  --texture-04: rgba(0, 0, 0, 0.04);
-  --texture-05: rgba(0, 0, 0, 0.05);
-  --texture-06: rgba(0, 0, 0, 0.06);
-  --texture-07: rgba(0, 0, 0, 0.07);
-  --texture-08: rgba(0, 0, 0, 0.08);
-  --texture-09: rgba(0, 0, 0, 0.09);
-  --texture-13: rgba(0, 0, 0, 0.13);
-  --texture-19: rgba(0, 0, 0, 0.19);
-  --texture-38: rgba(0, 0, 0, 0.38);
-  --texture-50: rgba(0, 0, 0, 0.5);
+  --shadow-inset: inset 0 1px 0 rgb(0, 0, 0, 0.06);
+  --texture-02: rgb(0, 0, 0, 0.02);
+  --texture-03: rgb(0, 0, 0, 0.03);
+  --texture-04: rgb(0, 0, 0, 0.04);
+  --texture-05: rgb(0, 0, 0, 0.05);
+  --texture-06: rgb(0, 0, 0, 0.06);
+  --texture-07: rgb(0, 0, 0, 0.07);
+  --texture-08: rgb(0, 0, 0, 0.08);
+  --texture-09: rgb(0, 0, 0, 0.09);
+  --texture-13: rgb(0, 0, 0, 0.13);
+  --texture-19: rgb(0, 0, 0, 0.19);
+  --texture-38: rgb(0, 0, 0, 0.38);
+  --texture-50: rgb(0, 0, 0, 0.5);
   --texture-solid: var(--color-ink);
   --texture-noise-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='black' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }

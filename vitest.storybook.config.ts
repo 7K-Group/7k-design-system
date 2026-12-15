@@ -10,6 +10,9 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default mergeConfig(
   viteReactConfig,
   defineConfig({
+    optimizeDeps: {
+      include: ['msw-storybook-addon/csf3'],
+    },
     plugins: [
       storybookTest({
         configDir: path.join(dirname, '.storybook'),

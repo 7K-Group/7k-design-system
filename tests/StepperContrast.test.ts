@@ -17,7 +17,7 @@ describe('Stepper inactive text contrast', () => {
     for (const selector of ['.step {', '.step::before {']) {
       const block = declarations(selector);
       expect(block).toContain('color: var(--text-secondary);');
-      expect(block).not.toContain('color: rgba(255, 255, 255, 0.25);');
+      expect(block).not.toContain('color: rgb(255, 255, 255, 0.25);');
     }
   });
 
@@ -31,7 +31,7 @@ describe('Stepper inactive text contrast', () => {
     const counter = declarations('.step::before {');
     expect(counter).toContain('width: 24px;');
     expect(counter).toContain('height: 24px;');
-    expect(counter).toContain('border: 2px solid rgba(255, 255, 255, 0.25);');
+    expect(counter).toContain('border: 2px solid rgb(255, 255, 255, 0.25);');
     expect(counter).toContain('font-size: 11px;');
     expect(counter).toContain('font-weight: 700;');
 
@@ -40,13 +40,13 @@ describe('Stepper inactive text contrast', () => {
     expect(activeCounter).toContain('border-color: var(--color-paper);');
     expect(activeCounter).toContain('color: var(--color-paper);');
 
-    expect(declarations('.step.completed {')).toContain('color: rgba(255, 255, 255, 0.5);');
+    expect(declarations('.step.completed {')).toContain('color: rgb(255, 255, 255, 0.5);');
     const completedCounter = declarations('.step.completed::before {');
     expect(completedCounter).toContain('background: var(--color-paper);');
     expect(completedCounter).toContain('color: var(--color-ink);');
     expect(completedCounter).toContain('border-color: var(--color-paper);');
 
-    expect(declarations('.step-line {')).toContain('background: rgba(255, 255, 255, 0.12);');
+    expect(declarations('.step-line {')).toContain('background: rgb(255, 255, 255, 0.12);');
     expect(declarations('.step.completed + .step-line {')).toContain(
       'background: var(--color-paper);'
     );

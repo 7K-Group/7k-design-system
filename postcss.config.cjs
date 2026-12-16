@@ -7,9 +7,9 @@ module.exports = {
     },
     autoprefixer: {},
     cssnano: process.env.NODE_ENV === 'production' ? {
-      preset: ['default', {
+      options: {
         discardComments: { removeAll: true },
-      }],
+      },
     } : false,
   },
 };

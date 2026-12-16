@@ -125,7 +125,7 @@
     "@vitest/coverage-v8": "^5.1.1",
     "autoprefixer": "^10.4.16",
     "axe-core": "^4.8.0",
-    "chromatic": "^18.0.0",
+    "chromatic": "^19.0.0",
     "cssnano": "^9.0.0",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.0.0",

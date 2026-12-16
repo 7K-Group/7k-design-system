@@ -1,3 +1,14 @@
+## [1.5.3](https://github.com/7K-Group/7k-design-system/compare/v1.5.2...v1.5.3) (2026-12-16)
+
+### Bug Fixes
+
+* **ci:** run CD on Node 26 ([#175](https://github.com/7K-Group/7k-design-system/issues/175)) ([338f542](https://github.com/7K-Group/7k-design-system/commit/338f542e2a6956c932a3b5773a29f8bcc2248aac))
+* **deps:** align Storybook 11 toolchain ([8c7685c](https://github.com/7K-Group/7k-design-system/commit/8c7685ca3acacff3e0367beb0c852ee3c23d7732))
+* **deps:** align Storybook 11 toolchain ([a05c449](https://github.com/7K-Group/7k-design-system/commit/a05c449df8175719c3af40ab0e78b13f3c61ba8b))
+* **deps:** align Storybook 11 toolchain ([ab390fe](https://github.com/7K-Group/7k-design-system/commit/ab390fe8d3cfe263f3a50cd5111865ca32e9e240))
+* **deps:** align Storybook 11 toolchain ([f263d62](https://github.com/7K-Group/7k-design-system/commit/f263d622fe6f42dd5d60bcd7a52fdbbbce2d5741))
+* **deps:** align Storybook 11 toolchain ([71d3a62](https://github.com/7K-Group/7k-design-system/commit/71d3a62e2efc97bc6414ba912e6116050e795b05))
+
 ## [1.5.2](https://github.com/7K-Group/7k-design-system/compare/v1.5.1...v1.5.2) (2026-12-07)
 
 

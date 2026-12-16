@@ -111,7 +111,7 @@
     "@storybook/addon-a11y": "^10.4.6",
     "@storybook/addon-docs": "^10.4.6",
     "@storybook/addon-mcp": "^10.0.0",
-    "@storybook/addon-themes": "^10.4.6",
+    "@storybook/addon-themes": "^11.0.0",
     "@storybook/addon-vitest": "^10.4.6",
     "@storybook/react-vite": "^10.4.6",
     "@testing-library/jest-dom": "^8.0.0",

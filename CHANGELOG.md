@@ -1,3 +1,9 @@
+## [1.5.4](https://github.com/7K-Group/7k-design-system/compare/v1.5.3...v1.5.4) (2026-12-28)
+
+### Bug Fixes
+
+* update renovate config to use upstream config ([32122bc](https://github.com/7K-Group/7k-design-system/commit/32122bc81883c500818cdf79901bcd83a1c7e1b9))
+
 ## [1.5.3](https://github.com/7K-Group/7k-design-system/compare/v1.5.2...v1.5.3) (2026-12-16)
 
 ### Bug Fixes
